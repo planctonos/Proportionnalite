@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remédiation 1re ST2S — Proportionnalité, Pourcentages &amp; Fréquences</title>
+  <style>
+    /* =====================================================================
+       1. VARIABLES & DESIGN TOKENS (CHARTE PÉDAGOGIQUE 1re ST2S, 0 CDN)
+       ===================================================================== */
+    :root {
+      --blue: #1d4ed8;
+      --blue-dark: #1e3a8a;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --emerald: #10915f;
+      --emerald-dark: #065f46;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --orange: #e67e22;
+      --orange-dark: #9a3412;
+      --amber: #f59b0f;
+      --orange-light: #fff7ed;
+      --orange-border: #fed7aa;
+
+      --teal: #0d9488;
+      --teal-dark: #115e59;
+      --teal-light: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      --red: #dc2626;
+      --red-light: #fef2f2;
+      --red-border: #fecaca;
+
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, select, input {
+      font-family: inherit;
+    }
+
+    /* =====================================================================
+       2. EN-TÊTE COMPACT & BARRE DE CONTRÔLES
+       ===================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-level {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #dbeafe;
+      font-weight: 500;
+    }
+
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--blue-dark);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-white:hover { background: var(--blue-light); }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-teal:hover { background: var(--teal-dark); }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover { background: var(--blue-dark); }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-emerald:hover { background: var(--emerald-dark); }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-orange:hover { background: #c25e0c; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--slate-700);
+      border: 1.5px solid var(--slate-300);
+    }
+    .btn-outline:hover { background: var(--slate-100); }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--red);
+      border: 1.5px solid var(--red-border);
+    }
+    .btn-danger-outline:hover { background: var(--red-light); }
+
+    .bilan-count-badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    /* Barre de filtres */
+    .controls-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .controls-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filters-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+    }
+
+    .select-input {
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--slate-800);
+      cursor: pointer;
+    }
+    .select-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    /* Bouton bascule Sans calculatrice */
+    .toggle-calc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid var(--emerald-border);
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .toggle-calc-btn.calc-allowed {
+      border-color: var(--orange-border);
+      background: var(--orange-light);
+      color: var(--orange-dark);
+    }
+    .toggle-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+    .toggle-calc-btn.calc-allowed .toggle-dot {
+      background: var(--orange);
+    }
+
+    /* =====================================================================
+       3. CONTENU PRINCIPAL (GRILLE 2 COLONNES RESPONSIVE)
+       ===================================================================== */
+    .main-container {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 20px 32px;
+    }
+
+    /* Stepper horizontal */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-400);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .step-pill.active {
+      border-color: var(--blue);
+      background: var(--blue-light);
+      color: var(--blue-dark);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.09);
+    }
+    .step-pill.done {
+      border-color: var(--emerald-border);
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+    }
+    .step-num {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: var(--slate-200);
+      color: var(--slate-600);
+    }
+    .step-pill.active .step-num { background: var(--blue); color: #ffffff; }
+    .step-pill.done .step-num { background: var(--emerald); color: #ffffff; }
+
+    /* Grille principale */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .right-col {
+      position: sticky;
+      top: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .statement-card {
+      border-left: 5px solid var(--orange);
+    }
+
+    .statement-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .context-tag {
+      background: var(--orange-light);
+      color: var(--orange-dark);
+      border: 1px solid var(--orange-border);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .meta-info {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    .statement-text {
+      font-size: 1.05rem;
+      color: var(--slate-800);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .step-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+    }
+
+    .step-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-top: 2px;
+      margin-bottom: 14px;
+    }
+
+    .sub-question {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 10px;
+    }
+
+    /* Cartes choix de schéma */
+    .schema-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .schema-card-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--slate-200);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .schema-card-btn:hover { border-color: var(--blue-border); background: var(--slate-50); }
+    .schema-card-btn.selected-prop { border-color: var(--blue); background: var(--blue-light); }
+    .schema-card-btn.selected-pct { border-color: var(--emerald); background: var(--emerald-light); }
+
+    .schema-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .schema-card-name { font-size: 0.86rem; font-weight: 800; color: var(--slate-900); }
+    .schema-card-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .pill-blue { background: #dbeafe; color: var(--blue-dark); }
+    .pill-emerald { background: #d1fae5; color: var(--emerald-dark); }
+
+    /* Attribution G1 / G2 */
+    .assign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .assign-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--slate-200);
+    }
+    .assign-box.g1-box { background: var(--blue-light); border-color: var(--blue-border); }
+    .assign-box.g2-box { background: var(--emerald-light); border-color: var(--emerald-border); }
+    .assign-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .g1-box .assign-label { color: var(--blue-dark); }
+    .g2-box .assign-label { color: var(--emerald-dark); }
+    .assign-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #ffffff;
+      background: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--slate-800);
+    }
+
+    /* Inputs & zones */
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 12px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      background: #ffffff;
+    }
+    .text-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+    .text-input:disabled {
+      background: var(--slate-100);
+      color: var(--slate-400);
+    }
+
+    .unknown-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--orange-border);
+      background: var(--orange-light);
+      margin-bottom: 14px;
+    }
+
+    .unknown-check-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--orange-dark);
+      cursor: pointer;
+    }
+    .unknown-check-label input { width: 18px; height: 18px; accent-color: var(--orange); cursor: pointer; }
+
+    .unknown-type-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-left: 28px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+    .unknown-type-row label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
+    /* Jetons étape 3 */
+    .tokens-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed var(--slate-300);
+      background: var(--slate-50);
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .token-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 800;
+      border: 1.5px solid var(--slate-300);
+      background: #ffffff;
+      color: var(--slate-800);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .token-btn:hover { border-color: var(--blue); }
+    .token-btn.token-q { background: var(--orange-light); border-color: var(--orange-border); color: var(--orange-dark); }
+    .token-btn.token-selected {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+    }
+
+    .slot-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--slate-200);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .slot-btn.slot-g1.filled { border-color: var(--blue); background: var(--blue-light); }
+    .slot-btn.slot-g2.filled { border-color: var(--emerald); background: var(--emerald-light); }
+    .slot-btn.ready { border-style: dashed; border-color: var(--blue); }
+    .slot-title { font-size: 0.76rem; font-weight: 800; margin-bottom: 4px; }
+    .slot-g1 .slot-title { color: var(--blue-dark); }
+    .slot-g2 .slot-title { color: var(--emerald-dark); }
+    .slot-val { font-size: 1rem; font-weight: 800; color: var(--slate-900); }
+    .slot-placeholder { font-size: 0.84rem; font-weight: 500; color: var(--slate-400); }
+
+    /* Choix d'opération étape 4 */
+    .op-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .op-choice-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--slate-200);
+      background: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .op-choice-btn:hover { border-color: var(--blue-border); background: var(--slate-50); }
+    .op-choice-btn.selected {
+      border-color: var(--blue);
+      background: var(--blue-light);
+      color: var(--blue-dark);
+    }
+
+    /* Feedbacks */
+    .feedback-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-error {
+      background: var(--red-light);
+      color: #991b1b;
+      border: 1px solid var(--red-border);
+    }
+    .feedback-success {
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald-border);
+    }
+
+    /* Zone SVG droite */
+    .svg-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .svg-panel-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-600);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
+    .svg-stage {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      min-height: 255px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-legend {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .legend-chip { padding: 6px; border-radius: 8px; }
+    .chip-blue { background: var(--blue-light); color: var(--blue-dark); border: 1px solid var(--blue-border); }
+    .chip-emerald { background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid var(--emerald-border); }
+    .chip-orange { background: var(--orange-light); color: var(--orange-dark); border: 1px solid var(--orange-border); }
+
+    .mini-progress-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       4. MODALES (MÉMO & BILAN DOUBLE ANALYSE)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      padding: 16px 22px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header.bg-blue { background: var(--blue); }
+    .modal-header.bg-teal { background: var(--teal); }
+    .modal-header h3 { font-size: 1.08rem; font-weight: 800; }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Bilan : synthèse globale */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+    }
+    .kpi-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--slate-500); }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; color: var(--slate-900); margin-top: 2px; }
+
+    /* Onglets Bilan */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--slate-100);
+      color: var(--slate-600);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    /* Cartes compétences (Analyse 1) */
+    .skill-card {
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .skill-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .skill-name { font-size: 0.94rem; font-weight: 800; color: var(--slate-900); }
+    .skill-pct { font-size: 1.15rem; font-weight: 800; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-100);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .fill-green { background: var(--emerald); }
+    .fill-orange { background: var(--amber); }
+    .fill-red { background: var(--red); }
+    .fill-slate { background: var(--slate-300); }
+
+    .skill-sub {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--slate-600);
+    }
+    .skill-diag {
+      font-size: 0.8rem;
+      color: var(--slate-700);
+      background: var(--slate-50);
+      padding: 7px 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--teal);
+    }
+
+    /* Historique */
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    .history-table th, .history-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--slate-200);
+      text-align: left;
+    }
+    .history-table th {
+      color: var(--slate-500);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+    }
+
+    /* =====================================================================
+       5. RESPONSIVE (TABLETTE & MOBILE)
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .right-col { position: static; }
+    }
+    @media (max-width: 640px) {
+      .stepper { grid-template-columns: 1fr 1fr; }
+      .schema-choice-grid, .assign-grid, .kpi-grid { grid-template-columns: 1fr; }
+      .header-title { font-size: 1.08rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== EN-TÊTE ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="brand-badges">
+          <span class="badge-level">1re ST2S</span>
+          <span class="brand-sub">Démarche guidée en 4 étapes par schématisation</span>
+        </div>
+        <h1 class="header-title">Remédiation 1re ST2S — Proportionnalité, Pourcentages &amp; Fréquences</h1>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnMemo" type="button" class="btn btn-white">
+          Mémo
+        </button>
+        <button id="btnBilan" type="button" class="btn btn-teal">
+          Bilan
+          <span id="bilanBadge" class="bilan-count-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== BARRE DE FILTRES ==================== -->
+  <section class="controls-bar">
+    <div class="controls-inner">
+      <div class="filters-group">
+        <div class="filter-item">
+          <label for="themeSelect" class="filter-label">Thème :</label>
+          <select id="themeSelect" class="select-input">
+            <option value="mix" selected>Tout mélanger</option>
+            <option value="prop">Proportionnalité (2 bulles)</option>
+            <option value="pct">Pourcentages &amp; Fréquences (bulle incluse)</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="targetSelect" class="filter-label">Objectif :</label>
+          <select id="targetSelect" class="select-input">
+            <option value="all" selected>Toutes les inconnues</option>
+            <option value="findG2">Trouver Grandeur 2 (×)</option>
+            <option value="findG1">Trouver Grandeur 1 (÷)</option>
+            <option value="findCoeff">Trouver le coefficient / %</option>
+          </select>
+        </div>
+
+        <button id="btnToggleCalc" type="button" class="toggle-calc-btn" title="Basculer entre nombres simples sans calculatrice et nombres plus variés">
+          <span class="toggle-dot"></span>
+          <span id="calcLabel">Sans calculatrice (nombres simples)</span>
+        </button>
+      </div>
+
+      <button id="btnNewProblem" type="button" class="btn btn-orange">
+        ↻ Nouveau problème
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main class="main-container">
+
+    <!-- Barre de progression 4 étapes -->
+    <div class="stepper" id="stepperContainer"></div>
+
+    <!-- Grille 2 colonnes -->
+    <div class="workspace-grid">
+
+      <!-- COLONNE GAUCHE : Énoncé + Zone interactive -->
+      <div class="left-col">
+        <article class="card statement-card">
+          <div class="statement-meta">
+            <span id="contextBadge" class="context-tag">Contexte ST2S</span>
+            <span id="metaInfo" class="meta-info"></span>
+          </div>
+          <p id="problemStatement" class="statement-text"></p>
+        </article>
+
+        <section id="stepCard" class="card"></section>
+      </div>
+
+      <!-- COLONNE DROITE : Schéma SVG vivant -->
+      <aside class="right-col">
+        <div class="card">
+          <div class="svg-panel-head">
+            <div class="svg-panel-title">
+              <span class="status-dot"></span>
+              Schéma de la situation
+            </div>
+            <span id="schemaStatusBadge" class="schema-card-pill pill-blue">En attente</span>
+          </div>
+
+          <div id="liveSvgContainer" class="svg-stage"></div>
+
+          <div class="svg-legend">
+            <div class="legend-chip chip-blue">Grandeur 1</div>
+            <div class="legend-chip chip-emerald">Grandeur 2</div>
+            <div class="legend-chip chip-orange">Inconnue / Retour</div>
+          </div>
+
+          <div class="mini-progress-note">
+            <span id="miniScore">Score 1er essai : 0 / 0</span>
+            <span id="miniStreak">Série : ★ 0</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ==================== MODALE MÉMO DE COURS ==================== -->
+  <div id="memoModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header bg-blue">
+        <h3>Mémo de cours — Les deux schémas de référence (1re ST2S)</h3>
+        <button id="closeMemo" type="button" class="modal-close" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:14px;">
+          <h4 style="color:var(--blue-dark); font-size:0.95rem; margin-bottom:4px;">1. Proportionnalité générale : deux bulles séparées</h4>
+          <p style="font-size:0.84rem; color:var(--slate-600); margin-bottom:10px;">
+            Deux grandeurs distinctes sont proportionnelles lorsqu'on passe de la Grandeur 1 à la Grandeur 2 en multipliant toujours par un même nombre <strong>k &gt; 0</strong>. Ici, <strong>k</strong> peut être inférieur ou supérieur à 1.
+          </p>
+          <div id="memoSvgProp" style="max-width:480px; margin:0 auto;"></div>
+        </div>
+
+        <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:14px;">
+          <h4 style="color:var(--emerald-dark); font-size:0.95rem; margin-bottom:4px;">2. Pourcentages &amp; Fréquences : une bulle dans l'autre</h4>
+          <p style="font-size:0.84rem; color:var(--slate-600); margin-bottom:10px;">
+            La Grandeur 2 est une <strong>partie incluse</strong> dans la Grandeur 1 (ensemble de référence / total). On a :
+            <strong>p = Grandeur 2 ÷ Grandeur 1</strong> et <strong>t % ⇔ × (t / 100)</strong> (ex : 35 % ⇔ × 0,35).
+          </p>
+          <div id="memoSvgPct" style="max-width:480px; margin:0 auto;"></div>
+        </div>
+
+        <div style="background:var(--orange-light); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:0.85rem; color:var(--orange-dark);">
+          <strong>Nuance mathématique essentielle :</strong> On a <strong>0 ≤ p ≤ 1</strong> (soit de 0 % à 100 %) <strong>uniquement lorsque la Grandeur 2 est incluse dans la Grandeur 1</strong>.
+        </div>
+
+        <div style="background:var(--emerald-light); border:1px solid var(--emerald-border); border-radius:12px; padding:14px; font-size:0.85rem; color:var(--slate-800);">
+          <h4 style="color:var(--emerald-dark); margin-bottom:6px;">Rappel de la méthode en 4 étapes</h4>
+          <ol style="padding-left:20px; display:flex; flex-direction:column; gap:4px;">
+            <li><strong>Repérer les grandeurs 1 et 2</strong> et choisir le bon schéma (2 bulles séparées ou 1 bulle dans l'autre).</li>
+            <li><strong>Indiquer le lien multiplicatif</strong> au-dessus de la flèche (× k, × p ou × t/100, ou × ? si on le cherche).</li>
+            <li><strong>Placer les valeurs numériques</strong> de l'énoncé et le « ? » dans les bulles correspondantes.</li>
+            <li><strong>Déterminer le calcul</strong> : sens de la flèche (G1 → G2) ⇒ <strong>multiplier</strong> ; sens inverse (G2 → G1) ⇒ <strong>diviser</strong> ; lien inconnu ⇒ <strong>quotient G2 ÷ G1</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE BILAN (DOUBLE ANALYSE) ==================== -->
+  <div id="bilanModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header bg-teal">
+        <h3>Bilan &amp; Double analyse des résultats</h3>
+        <button id="closeBilan" type="button" class="modal-close" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body" id="bilanBody">
+        <!-- Généré dynamiquement -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT PRINCIPAL ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. UTILITAIRES MATHÉMATIQUES & FORMATAGE FRANÇAIS
+     *************************************************************************/
+    function roundClean(n) {
+      return Math.round(n * 1e6) / 1e6;
+    }
+
+    function formatFR(n) {
+      if (n === null || n === undefined || Number.isNaN(n)) return '';
+      return roundClean(n).toString().replace('.', ',');
+    }
+
+    function parseUserNumber(raw) {
+      if (!raw || typeof raw !== 'string') return NaN;
+      const s = raw.trim().replace(/\s+/g, '').replace(',', '.');
+      if (s.includes('/')) {
+        const parts = s.split('/');
+        if (parts.length !== 2) return NaN;
+        const a = parseFloat(parts[0]);
+        const b = parseFloat(parts[1]);
+        if (Number.isNaN(a) || Number.isNaN(b) || b === 0) return NaN;
+        return a / b;
+      }
+      if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+      return parseFloat(s);
+    }
+
+    function isClose(a, b, tol = 1e-3) {
+      return Math.abs(a - b) <= tol;
+    }
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function trunc(str, max) {
+      return str.length > max ? str.slice(0, max - 1) + '…' : str;
+    }
+
+    /*************************************************************************
+     * 2. BANQUE DE 24 CONTEXTES PARAMÉTRIQUES (12 PROP + 12 PCT/FRÉQ)
+     *************************************************************************/
+    const PROP_CONTEXTS = [
+      {
+        id: 'p1', name: 'Dosage de sirop pédiatrique',
+        g1: 'Volume de sirop', u1: 'mL', g2: 'Masse de principe actif', u2: 'mg',
+        kSimple: [10, 15, 20, 25], kCalc: [12, 16, 18, 24],
+        g1Simple: [2, 3, 4, 5, 6, 8], g1Calc: [2.5, 3.5, 4.5, 7, 12],
+        refG1Pool: [2, 4, 5],
+        unitPhrase: (k) => `un volume de 1 mL contient <strong>${formatFR(k)} mg</strong> de principe actif`,
+        refPhrase: (r1, r2) => `<strong>${formatFR(r1)} mL</strong> de sirop contiennent <strong>${formatFR(r2)} mg</strong> de principe actif`,
+        refPhraseRev: (r1, r2) => `on trouve <strong>${formatFR(r2)} mg</strong> de principe actif dans <strong>${formatFR(r1)} mL</strong> de sirop`,
+        qG2: (v1) => `Quelle masse de principe actif contient une dose de <strong>${formatFR(v1)} mL</strong> ?`,
+        qG1: (v2) => `Quel volume de sirop faut-il administrer pour délivrer <strong>${formatFR(v2)} mg</strong> de principe actif ?`,
+        qK: (v1, v2, rev) => rev
+          ? `Un sirop pédiatrique contient <strong>${formatFR(v2)} mg</strong> de principe actif dans <strong>${formatFR(v1)} mL</strong>. Quelle masse de principe actif (en mg) contient 1 mL de ce sirop (coefficient k) ?`
+          : `Un volume de <strong>${formatFR(v1)} mL</strong> de sirop pédiatrique contient <strong>${formatFR(v2)} mg</strong> de principe actif. Déterminer le coefficient de proportionnalité k (en mg/mL).`
+      },
+      {
+        id: 'p2', name: 'Perfusion à débit constant',
+        g1: 'Durée de perfusion', u1: 'h', g2: 'Volume perfusé', u2: 'mL',
+        kSimple: [80, 100, 120, 150], kCalc: [75, 90, 125, 140],
+        g1Simple: [2, 3, 4, 5, 6], g1Calc: [2.5, 3.5, 4.5, 6, 8],
+        refG1Pool: [2, 3, 4],
+        unitPhrase: (k) => `le débit constant est de <strong>${formatFR(k)} mL par heure</strong>`,
+        refPhrase: (r1, r2) => `en <strong>${formatFR(r1)} h</strong>, on administre <strong>${formatFR(r2)} mL</strong>`,
+        refPhraseRev: (r1, r2) => `<strong>${formatFR(r2)} mL</strong> sont perfusés en <strong>${formatFR(r1)} h</strong>`,
+        qG2: (v1) => `Quel volume de liquide est perfusé en <strong>${formatFR(v1)} h</strong> ?`,
+        qG1: (v2) => `Combien de temps (en h) faut-il pour administrer une poche de <strong>${formatFR(v2)} mL</strong> ?`,
+        qK: (v1, v2, rev) => rev
+          ? `Une perfusion à débit constant a administré <strong>${formatFR(v2)} mL</strong> en <strong>${formatFR(v1)} h</strong>. Quel est le débit horaire k (en mL/h) ?`
+          : `En <strong>${formatFR(v1)} h</strong>, une perfusion a délivré <strong>${formatFR(v2)} mL</strong> à débit constant. Déterminer le coefficient k (en mL/h).`
+      },
+      {
+        id: 'p3', name: 'Apport en calcium d\'un yaourt',
+        g1: 'Masse de yaourt', u1: 'g', g2: 'Masse de calcium', u2: 'mg',
+        kSimple: [1.2, 1.25, 1.5, 2], kCalc: [1.15, 1.25, 1.4, 1.6],
+        g1Simple: [100, 120, 200, 240, 300], g1Calc: [125, 150, 180, 250, 320],
+        refG1Pool: [100, 200],
+        unitPhrase: (k) => `1 g de yaourt apporte <strong>${formatFR(k)} mg</strong> de calcium`,
+        refPhrase: (r1, r2) => `une portion de <strong>${formatFR(r1)} g</strong> apporte <strong>${formatFR(r2)} mg</strong> de calcium`,
+        refPhraseRev: (r1, r2) => `<strong>${formatFR(r2)} mg</strong> de calcium sont apportés par <strong>${formatFR(r1)} g</strong> de yaourt`,
+        qG2: (v1) => `Quelle masse de calcium contient un pot de <strong>${formatFR(v1)} g</strong> ?`,
+        qG1: (v2) => `Quelle masse de yaourt consommer pour couvrir un apport de <strong>${formatFR(v2)} mg</strong> de calcium ?`,
+        qK: (v1, v2, rev) => rev
+          ? `Un yaourt apporte <strong>${formatFR(v2)} mg</strong> de calcium pour une portion de <strong>${formatFR(v1)} g</strong>. Déterminer le coefficient k (en mg/g).`
+          : `Une portion de <strong>${formatFR(v1)} g</strong> de yaourt apporte <strong>${formatFR(v2)} mg</strong> de calcium. Quel est le coefficient k (en mg/g) ?`
+      },
+      {
+        id: 'p4', name: 'Valeur énergétique d\'un potage',
+        g1: 'Masse de potage', u1: 'g', g2: 'Énergie apportée', u2: 'kcal',
+        kSimple: [0.2, 0.25, 0.4, 0.5], kCalc: [0.25, 0.35, 0.4, 0.45],
+        g1Simple: [100, 200, 250, 300, 400], g1Calc: [120, 180, 240, 320, 360],
+        refG1Pool: [100, 200],
+        unitPhrase: (k) => `1 g de potage apporte <strong>${formatFR(k)} kcal</strong>`,
+        refPhrase: (r1, r2) => `<strong>${formatFR(r1)} g</strong> de potage apportent <strong>${formatFR(r2)} kcal</strong>`,
+        refPhraseRev: (r1, r2) => `<strong>${formatFR(r2)} kcal</strong> correspondent à <strong>${formatFR(r1)} g</strong> de potage`,
+        qG2: (v1) => `Quelle est la valeur énergétique d'un bol de <strong>${formatFR(v1)} g</strong> de potage ?`,
+        qG1: (v2) => `Quelle masse de potage correspond à un apport de <strong>${formatFR(v2)} kcal</strong> ?`,
+        qK: (v1, v2, rev) => rev
+          ? `Un bol de potage de légumes apporte <strong>${formatFR(v2)} kcal</strong> pour <strong>${formatFR(v1)} g</strong>. Calculer le coefficient k (en kcal/g).`
+          : `Une portion de <strong>${formatFR(v1)} g</strong> de potage apporte <strong>${formatFR(v2)} kcal</strong>. Déterminer le coefficient k (en kcal/g).`
+      },
+      {
+        id: 'p5', name: 'Séances de kinésithérapie',
+        g1: 'Nombre de séances', u1: 'séances', g2: 'Coût facturé', u2: '€',
+        kSimple: [20, 25, 30, 35], kCalc: [22, 24, 27, 32],
+        g1Simple: [3, 4, 5, 6, 8], g1Calc: [4, 6, 7, 9, 12],
+        refG1Pool: [2, 4, 5],
+        unitPhrase: (k) => `chaque séance est facturée <strong>${formatFR(k)} €</strong>`,
+        refPhrase: (r1, r2) => `<strong>${formatFR(r1)} séances</strong> coûtent <strong>${formatFR(r2)} €</strong>`,
+        refPhraseRev: (r1, r2) => `une facture de <strong>${formatFR(r2)} €</strong> correspond à <strong>${formatFR(r1)} séances</strong>`,
+        qG2: (v1) => `Quel est le coût total pour <strong>${formatFR(v1)} séances</strong> ?`,
+        qG1: (v2) => `Combien de séances correspondent à une facture de <strong>${formatFR(v2)} €</strong> ?`,
+        qK: (v1, v2, rev) => rev
+          ? `Un cabinet de kinésithérapie facture <strong>${formatFR(v2)} €</strong> pour <strong>${formatFR(v1)} séances</strong>. Quel est le tarif d'une séance (coefficient k) ?`
+          : `Pour <strong>${formatFR(v1)} séances</strong> de rééducation, la facture s'élève à <strong>${formatFR(v2)} €</strong>. Déterminer le tarif unitaire k (en €/séance).`
+      },
+      {
+        id: 'p6', name: 'Hydratation quotidienne recommandée',
+        g1: 'Masse corporelle', u1: 'kg', g2: 'Volume d\'eau', u2: 'L',
+        kSimple: [0.03, 0.04, 0.05], kCalc: [0.035, 0.04, 0.045],
+        g1Simple: [40, 50, 60, 70, 80], g1Calc: [50, 60, 70, 80, 90],
+        refG1Pool: [50, 60],
+        unitPhrase: (k) => `on recommande <strong>${formatFR(k)} L</strong> d'eau par kg de masse corporelle`,
+        refPhrase: (r1, r2) => `pour une personne de <strong>${formatFR(r1)} kg</strong>, on recommande <strong>${formatFR(r2)} L</strong> d'eau`,
+        refPhraseRev: (r1, r2) => `un apport de <strong>${formatFR(r2)} L</strong> d'eau est recommandé pour <strong>${formatFR(r1)} kg</strong>`,
+        qG2: (v1) => `Quel volume d'eau recommander pour une personne pesant <strong>${formatFR(v1)} kg</strong> ?`,
+        qG1: (v2) => `À quelle masse corporelle correspond un apport recommandé de <strong>${formatFR(v2)} L</strong> d'eau ?`,
+        qK: (v1, v2, rev) => rev
+          ? `On recommande <strong>${formatFR(v2)} L</strong> d'eau par jour pour une personne de <strong>${formatFR(v1)} kg</strong>. Quel est le coefficient k (en L/kg) ?`
+          : `Pour <strong>${formatFR(v1)} kg</strong>, l'apport hydrique conseillé est de <strong>${formatFR(v2)} L</strong>. Calculer le coefficient k (en L/kg).`
+      },
+      {
+        id: 'p7', name: 'Dilution d\'une solution désinfectante',
+        g1: 'Volume d\'eau', u1: 'L', g2: 'Volume de concentré', u2: 'mL',
+        kSimple: [10, 15, 20, 25], kCalc: [12, 18, 25, 30],
+        g1Simple: [2, 3, 4, 5, 8], g1Calc: [2.5, 3.5, 6, 7.5, 10],
+        refG1Pool: [2, 4, 5],
+        unitPhrase: (k) => `il faut <strong>${formatFR(k)} mL</strong> de concentré par litre d'eau`,
+        refPhrase: (r1, r2) => `pour <strong>${formatFR(r1)} L</strong> d'eau, on dilue <strong>${formatFR(r2)} mL</strong> de concentré`,
+        refPhraseRev: (r1, r2) => `on verse <strong>${formatFR(r2)} mL</strong> de concentré dans <strong>${formatFR(r1)} L</strong> d'eau`,
+        qG2: (v1) => `Quel volume de concentré faut-il pour <strong>${formatFR(v1)} L</strong> d'eau ?`,
+        qG1: (v2) => `Quel volume d'eau faut-il prévoir pour diluer <strong>${formatFR(v2)} mL</strong> de concentré ?`,
+        qK: (v1, v2, rev) => rev
+          ? `Un protocole de bio-nettoyage utilise <strong>${formatFR(v2)} mL</strong> de désinfectant concentré pour <strong>${formatFR(v1)} L</strong> d'eau. Déterminer le dosage k (en mL/L).`
+          : `Dans <strong>${formatFR(v1)} L</strong> d'eau, on dilue <strong>${formatFR(v2)} mL</strong> de concentré. Calculer le coefficient k (en mL/L).`
+      },
+      {
+        id: 'p8', name: 'Fréquence cardiaque au repos',
+        g1: 'Durée d\'observation', u1: 'min', g2: 'Nombre de battements', u2: 'battements',
+        kSimple: [60, 70, 75, 80], kCalc: [64, 68, 72, 76],
+        g1Simple: [2, 3, 4, 5, 10], g1Calc: [2.5, 3.5, 4, 6, 8],
+        refG1Pool: [2, 3, 5],
+        unitPhrase: (k) => `le cœur bat à un rythme régulier de <strong>${formatFR(k)} battements par minute</strong>`,
+        refPhrase: (r1, r2) => `en <strong>${formatFR(r1)} min</strong>, on compte <strong>${formatFR(r2)} battements</strong>`,
+        refPhraseRev: (r1, r2) => `on enregistre <strong>${formatFR(r2)} battements</strong> en <strong>${formatFR(r1)} min</strong>`,
+        qG2: (v1) => `Combien de battements cardiaques sont enregistrés en <strong>${formatFR(v1)} min</strong> ?`,
+        qG1: (v2) => `En combien de minutes le cœur effectue-t-il <strong>${formatFR(v2)} battements</strong> ?`,
+        qK: (v1, v2, rev) => rev
+          ? `Au repos, on mesure <strong>${formatFR(v2)} battements</strong> cardiaques en <strong>${formatFR(v1)} min</strong>. Quelle est la fréquence cardiaque k (en battements/min) ?`
+          : `En <strong>${formatFR(v1)} min</strong>, un patient présente <strong>${formatFR(v2)} battements</strong>. Déterminer le coefficient k (en battements/min).`
+      },
+      {
+        id: 'p9', name: 'Posologie selon le poids du patient',
+        g1: 'Masse du patient', u1: 'kg', g2: 'Dose de médicament', u2: 'mg',
+        kSimple: [5, 10, 15, 20], kCalc: [8, 12, 15, 25],
+        g1Simple: [20, 30, 40, 50, 60], g1Calc: [25, 35, 45, 65, 75],
+        refG1Pool: [10, 20],
+        unitPhrase: (k) => `la posologie est de <strong>${formatFR(k)} mg par kg</strong>`,
+        refPhrase: (r1, r2) => `un patient de <strong>${formatFR(r1)} kg</strong> reçoit <strong>${formatFR(r2)} mg</strong>`,
+        refPhraseRev: (r1, r2) => `une dose de <strong>${formatFR(r2)} mg</strong> est prescrite pour <strong>${formatFR(r1)} kg</strong>`,
+        qG2: (v1) => `Quelle dose de médicament prescrire à un patient de <strong>${formatFR(v1)} kg</strong> ?`,
+        qG1: (v2) => `À quelle masse corporelle correspond une dose prescrite de <strong>${formatFR(v2)} mg</strong> ?`,
+        qK: (v1, v2, rev) => rev
+          ? `Un patient reçoit une dose de <strong>${formatFR(v2)} mg</strong> pour une masse de <strong>${formatFR(v1)} kg</strong>. Quelle est la posologie k (en mg/kg) ?`
+          : `Pour un patient de <strong>${formatFR(v1)} kg</strong>, la dose prescrite est de <strong>${formatFR(v2)} mg</strong>. Calculer le coefficient k (en mg/kg).`
+      },
+      {
+        id: 'p10', name: 'Teneur en protéines d\'un aliment',
+        g1: 'Masse d\'aliment', u1: 'g', g2: 'Masse de protéines', u2: 'g',
+        kSimple: [0.1, 0.2, 0.25, 0.3], kCalc: [0.15, 0.22, 0.25, 0.28],
+        g1Simple: [100, 120, 200, 250, 300], g1Calc: [80, 150, 160, 240, 350],
+        refG1Pool: [100, 200],
+        unitPhrase: (k) => `1 g d'aliment contient <strong>${formatFR(k)} g</strong> de protéines`,
+        refPhrase: (r1, r2) => `<strong>${formatFR(r1)} g</strong> d'aliment contiennent <strong>${formatFR(r2)} g</strong> de protéines`,
+        refPhraseRev: (r1, r2) => `on trouve <strong>${formatFR(r2)} g</strong> de protéines dans <strong>${formatFR(r1)} g</strong> d'aliment`,
+        qG2: (v1) => `Quelle masse de protéines apporte une portion de <strong>${formatFR(v1)} g</strong> ?`,
+        qG1: (v2) => `Quelle masse d'aliment consommer pour obtenir <strong>${formatFR(v2)} g</strong> de protéines ?`,
+        qK: (v1, v2, rev) => rev
+          ? `Un aliment apporte <strong>${formatFR(v2)} g</strong> de protéines pour une portion de <strong>${formatFR(v1)} g</strong>. Déterminer le coefficient k.`
+          : `Dans <strong>${formatFR(v1)} g</strong> d'aliment, il y a <strong>${formatFR(v2)} g</strong> de protéines. Quel est le coefficient k ?`
+      },
+      {
+        id: 'p11', name: 'Débit d\'oxygène médical',
+        g1: 'Durée d\'oxygénothérapie', u1: 'min', g2: 'Volume d\'oxygène', u2: 'L',
+        kSimple: [2, 3, 4, 5], kCalc: [1.5, 2.5, 3.5, 4.5],
+        g1Simple: [10, 15, 20, 30, 40], g1Calc: [12, 18, 24, 36, 45],
+        refG1Pool: [10, 20],
+        unitPhrase: (k) => `le débitmètre est réglé sur <strong>${formatFR(k)} L par minute</strong>`,
+        refPhrase: (r1, r2) => `en <strong>${formatFR(r1)} min</strong>, le patient reçoit <strong>${formatFR(r2)} L</strong> d'oxygène`,
+        refPhraseRev: (r1, r2) => `<strong>${formatFR(r2)} L</strong> d'oxygène sont délivrés en <strong>${formatFR(r1)} min</strong>`,
+        qG2: (v1) => `Quel volume d'oxygène est délivré en <strong>${formatFR(v1)} min</strong> ?`,
+        qG1: (v2) => `Combien de minutes faut-il pour délivrer <strong>${formatFR(v2)} L</strong> d'oxygène ?`,
+        qK: (v1, v2, rev) => rev
+          ? `Une séance d'oxygénothérapie a délivré <strong>${formatFR(v2)} L</strong> d'oxygène en <strong>${formatFR(v1)} min</strong>. Quel est le débit k (en L/min) ?`
+          : `En <strong>${formatFR(v1)} min</strong>, <strong>${formatFR(v2)} L</strong> d'oxygène sont administrés. Calculer le débit k (en L/min).`
+      },
+      {
+        id: 'p12', name: 'Coût des repas en EHPAD',
+        g1: 'Nombre de repas', u1: 'repas', g2: 'Coût total', u2: '€',
+        kSimple: [4, 5, 6, 8], kCalc: [4.5, 5.5, 6.5, 7.5],
+        g1Simple: [10, 20, 25, 30, 50], g1Calc: [12, 18, 24, 36, 48],
+        refG1Pool: [10, 20],
+        unitPhrase: (k) => `chaque repas coûte <strong>${formatFR(k)} €</strong>`,
+        refPhrase: (r1, r2) => `<strong>${formatFR(r1)} repas</strong> coûtent <strong>${formatFR(r2)} €</strong>`,
+        refPhraseRev: (r1, r2) => `un budget de <strong>${formatFR(r2)} €</strong> permet de préparer <strong>${formatFR(r1)} repas</strong>`,
+        qG2: (v1) => `Quel est le coût total pour préparer <strong>${formatFR(v1)} repas</strong> ?`,
+        qG1: (v2) => `Combien de repas peut-on préparer avec un budget de <strong>${formatFR(v2)} €</strong> ?`,
+        qK: (v1, v2, rev) => rev
+          ? `La restauration d'un EHPAD dépense <strong>${formatFR(v2)} €</strong> pour <strong>${formatFR(v1)} repas</strong>. Quel est le coût d'un repas (coefficient k) ?`
+          : `Pour <strong>${formatFR(v1)} repas</strong>, le coût total est de <strong>${formatFR(v2)} €</strong>. Calculer le coût unitaire k (en €/repas).`
+      }
+    ];
+
+    const PCT_CONTEXTS = [
+      { id: 'c1', name: 'Vaccination en EHPAD', g1: 'Ensemble des résidents', g2: 'Résidents vaccinés', u: 'résidents',
+        sG2: (g1, link, rev) => rev ? `Dans un EHPAD, <strong>${link}</strong> des résidents sont vaccinés contre la grippe. Sachant que l'établissement accueille <strong>${formatFR(g1)} résidents</strong>, combien sont vaccinés ?` : `Un EHPAD accueille <strong>${formatFR(g1)} résidents</strong>. Lors de la campagne automnale, <strong>${link}</strong> des résidents sont vaccinés contre la grippe. Combien de résidents sont vaccinés ?`,
+        sG1: (g2, link, rev) => rev ? `Dans un EHPAD, <strong>${link}</strong> des résidents sont vaccinés, ce qui correspond à <strong>${formatFR(g2)} résidents</strong>. Quel est l'effectif total de l'établissement ?` : `Dans un EHPAD, <strong>${formatFR(g2)} résidents</strong> sont vaccinés, ce qui représente <strong>${link}</strong> de l'effectif total. Combien de résidents accueille cet établissement ?`,
+        sP: (g1, g2, rev) => rev ? `Dans un EHPAD, <strong>${formatFR(g2)} résidents</strong> sont vaccinés sur un total de <strong>${formatFR(g1)} résidents</strong>.` : `Un EHPAD accueille <strong>${formatFR(g1)} résidents</strong> et <strong>${formatFR(g2)}</strong> sont vaccinés.` },
+      { id: 'c2', name: 'Don du sang au lycée', g1: 'Total des participants', g2: 'Primo-donneurs', u: 'personnes',
+        sG2: (g1, link, rev) => rev ? `Lors d'une collecte de sang, <strong>${link}</strong> des participants effectuent leur premier don. Sachant que <strong>${formatFR(g1)} personnes</strong> se sont présentées, combien y a-t-il de primo-donneurs ?` : `Lors d'une collecte au lycée, <strong>${formatFR(g1)} personnes</strong> se sont présentées. Parmi elles, <strong>${link}</strong> effectuaient leur premier don. Combien de primo-donneurs ont participé ?`,
+        sG1: (g2, link, rev) => rev ? `Lors d'une collecte de sang, <strong>${link}</strong> des donneurs sont des primo-donneurs, soit <strong>${formatFR(g2)} personnes</strong>. Combien de personnes au total ont participé ?` : `Lors d'une collecte, <strong>${formatFR(g2)} primo-donneurs</strong> ont participé, ce qui représente <strong>${link}</strong> des personnes présentées. Combien de personnes se sont présentées au total ?`,
+        sP: (g1, g2, rev) => rev ? `Lors d'une collecte de sang, on compte <strong>${formatFR(g2)} primo-donneurs</strong> parmi <strong>${formatFR(g1)} participants</strong>.` : `Sur <strong>${formatFR(g1)} participants</strong> à une collecte de sang, <strong>${formatFR(g2)}</strong> sont des primo-donneurs.` },
+      { id: 'c3', name: 'Laboratoire d\'analyses', g1: 'Total des bilans sanguins', g2: 'Bilans lipidiques', u: 'bilans',
+        sG2: (g1, link, rev) => rev ? `Dans un laboratoire, <strong>${link}</strong> des bilans sanguins comportent un bilan lipidique. Sur <strong>${formatFR(g1)} bilans</strong> réalisés ce matin, combien comportent un bilan lipidique ?` : `Sur <strong>${formatFR(g1)} bilans sanguins</strong> réalisés en une matinée, <strong>${link}</strong> comportent un bilan lipidique. Combien de bilans lipidiques ont été réalisés ?`,
+        sG1: (g2, link, rev) => rev ? `Au laboratoire, <strong>${link}</strong> des bilans comportent un bilan lipidique, soit <strong>${formatFR(g2)} bilans</strong> ce matin. Combien de bilans sanguins au total ont été effectués ?` : `Ce matin, le laboratoire a réalisé <strong>${formatFR(g2)} bilans lipidiques</strong>, ce qui représente <strong>${link}</strong> de l'ensemble des bilans sanguins. Quel est le nombre total de bilans ?`,
+        sP: (g1, g2, rev) => rev ? `Au laboratoire, <strong>${formatFR(g2)} bilans</strong> comportent un bilan lipidique sur un total de <strong>${formatFR(g1)} bilans sanguins</strong>.` : `Sur <strong>${formatFR(g1)} bilans sanguins</strong> réalisés ce matin, <strong>${formatFR(g2)}</strong> comportent un bilan lipidique.` },
+      { id: 'c4', name: 'Enquête sur le sommeil', g1: 'Total des répondants', g2: 'Élèves dormant < 7 h', u: 'élèves',
+        sG2: (g1, link, rev) => rev ? `Lors d'une enquête sur le sommeil, <strong>${link}</strong> des lycéens interrogés dorment moins de 7 h. Sur <strong>${formatFR(g1)} répondants</strong>, combien dorment moins de 7 h ?` : `Une enquête sur le sommeil porte sur <strong>${formatFR(g1)} lycéens</strong>. Parmi eux, <strong>${link}</strong> déclarent dormir moins de 7 h par nuit. Combien d'élèves sont concernés ?`,
+        sG1: (g2, link, rev) => rev ? `Dans une enquête, <strong>${link}</strong> des répondants dorment moins de 7 h, ce qui représente <strong>${formatFR(g2)} élèves</strong>. Combien d'élèves au total ont répondu ?` : `Lors d'une enquête, <strong>${formatFR(g2)} élèves</strong> déclarent dormir moins de 7 h, soit <strong>${link}</strong> des répondants. Combien d'élèves au total ont participé ?`,
+        sP: (g1, g2, rev) => rev ? `Dans une enquête sur le sommeil, <strong>${formatFR(g2)} élèves</strong> dorment moins de 7 h sur <strong>${formatFR(g1)} répondants</strong>.` : `Sur <strong>${formatFR(g1)} lycéens</strong> interrogés, <strong>${formatFR(g2)}</strong> déclarent dormir moins de 7 h par nuit.` },
+      { id: 'c5', name: 'Crèche municipale', g1: 'Capacité d\'accueil', g2: 'Enfants présents', u: 'places',
+        sG2: (g1, link, rev) => rev ? `Ce matin à la crèche, <strong>${link}</strong> des places sont occupées. Sachant que la crèche compte <strong>${formatFR(g1)} places</strong>, combien d'enfants sont présents ?` : `Une crèche municipale dispose de <strong>${formatFR(g1)} places</strong>. Ce matin, <strong>${link}</strong> des places sont occupées. Combien d'enfants sont présents ?`,
+        sG1: (g2, link, rev) => rev ? `À la crèche, <strong>${link}</strong> des places sont occupées, ce qui correspond à <strong>${formatFR(g2)} enfants</strong> présents. Quelle est la capacité totale de la crèche ?` : `Ce matin, <strong>${formatFR(g2)} enfants</strong> sont présents à la crèche, ce qui représente <strong>${link}</strong> de la capacité d'accueil. Combien de places compte la crèche ?`,
+        sP: (g1, g2, rev) => rev ? `Ce matin, <strong>${formatFR(g2)} enfants</strong> sont présents dans une crèche de <strong>${formatFR(g1)} places</strong>.` : `Une crèche compte <strong>${formatFR(g1)} places</strong> et <strong>${formatFR(g2)} enfants</strong> sont présents ce matin.` },
+      { id: 'c6', name: 'Passages aux urgences', g1: 'Total des passages', g2: 'Traumatismes bénins', u: 'patients',
+        sG2: (g1, link, rev) => rev ? `Aux urgences, <strong>${link}</strong> des passages concernent un traumatisme bénin. Sur <strong>${formatFR(g1)} patients</strong> accueillis aujourd'hui, combien consultent pour ce motif ?` : `Au cours d'une journée, un service d'urgences accueille <strong>${formatFR(g1)} patients</strong>. Parmi eux, <strong>${link}</strong> consultent pour un traumatisme bénin. Combien de patients cela représente-t-il ?`,
+        sG1: (g2, link, rev) => rev ? `Aux urgences, <strong>${link}</strong> des passages sont des traumatismes bénins, soit <strong>${formatFR(g2)} patients</strong>. Combien de patients au total ont été accueillis ?` : `Aujourd'hui aux urgences, <strong>${formatFR(g2)} patients</strong> ont consulté pour un traumatisme bénin, soit <strong>${link}</strong> des passages du jour. Quel est le nombre total de passages ?`,
+        sP: (g1, g2, rev) => rev ? `Aux urgences, on recense <strong>${formatFR(g2)} traumatismes bénins</strong> sur <strong>${formatFR(g1)} passages</strong>.` : `Sur <strong>${formatFR(g1)} passages</strong> aux urgences, <strong>${formatFR(g2)}</strong> concernent un traumatisme bénin.` },
+      { id: 'c7', name: 'Enquête petit-déjeuner', g1: 'Élèves interrogés', g2: 'Prennent un petit-déjeuner', u: 'élèves',
+        sG2: (g1, link, rev) => rev ? `D'après une enquête nutritionnelle, <strong>${link}</strong> des élèves prennent un petit-déjeuner. Sur <strong>${formatFR(g1)} élèves</strong> interrogés, combien prennent un petit-déjeuner ?` : `Lors d'une enquête auprès de <strong>${formatFR(g1)} élèves</strong>, <strong>${link}</strong> déclarent prendre un petit-déjeuner chaque matin. Combien d'élèves cela représente-t-il ?`,
+        sG1: (g2, link, rev) => rev ? `Dans une enquête, <strong>${link}</strong> des élèves prennent un petit-déjeuner, soit <strong>${formatFR(g2)} élèves</strong>. Combien d'élèves au total ont été interrogés ?` : `Lors d'une enquête, <strong>${formatFR(g2)} élèves</strong> prennent un petit-déjeuner, ce qui représente <strong>${link}</strong> des élèves interrogés. Quel est le nombre total d'élèves interrogés ?`,
+        sP: (g1, g2, rev) => rev ? `Dans une enquête nutritionnelle, <strong>${formatFR(g2)} élèves</strong> prennent un petit-déjeuner sur <strong>${formatFR(g1)} interrogés</strong>.` : `Sur <strong>${formatFR(g1)} élèves</strong> interrogés, <strong>${formatFR(g2)}</strong> prennent un petit-déjeuner.` },
+      { id: 'c8', name: 'Occupation des lits d\'hôpital', g1: 'Total des lits du service', g2: 'Lits occupés', u: 'lits',
+        sG2: (g1, link, rev) => rev ? `Dans un service hospitalier, <strong>${link}</strong> des lits sont occupés. Sachant que le service dispose de <strong>${formatFR(g1)} lits</strong>, combien de lits sont occupés ?` : `Un service hospitalier dispose de <strong>${formatFR(g1)} lits</strong>. Aujourd'hui, <strong>${link}</strong> des lits sont occupés. Combien de lits sont occupés ?`,
+        sG1: (g2, link, rev) => rev ? `Dans un service hospitalier, <strong>${link}</strong> des lits sont occupés, soit <strong>${formatFR(g2)} lits</strong>. Combien de lits au total compte ce service ?` : `Aujourd'hui, <strong>${formatFR(g2)} lits</strong> sont occupés dans un service, ce qui représente <strong>${link}</strong> de sa capacité totale. Combien de lits compte ce service ?`,
+        sP: (g1, g2, rev) => rev ? `Dans un service hospitalier, <strong>${formatFR(g2)} lits</strong> sont occupés sur un total de <strong>${formatFR(g1)} lits</strong>.` : `Un service compte <strong>${formatFR(g1)} lits</strong> dont <strong>${formatFR(g2)}</strong> sont occupés.` },
+      { id: 'c9', name: 'Dépistage visuel scolaire', g1: 'Élèves dépistés', g2: 'Élèves nécessitant un suivi', u: 'élèves',
+        sG2: (g1, link, rev) => rev ? `Lors d'un dépistage visuel, <strong>${link}</strong> des élèves nécessitent un suivi ophtalmologique. Sur <strong>${formatFR(g1)} élèves</strong> dépistés, combien nécessitent un suivi ?` : `L'infirmière scolaire réalise un dépistage visuel auprès de <strong>${formatFR(g1)} élèves</strong>. Parmi eux, <strong>${link}</strong> nécessitent un suivi. Combien d'élèves sont concernés ?`,
+        sG1: (g2, link, rev) => rev ? `Lors d'un dépistage visuel, <strong>${link}</strong> des élèves nécessitent un suivi, soit <strong>${formatFR(g2)} élèves</strong>. Combien d'élèves au total ont été dépistés ?` : `Suite à un dépistage visuel, <strong>${formatFR(g2)} élèves</strong> nécessitent un suivi, ce qui représente <strong>${link}</strong> des élèves dépistés. Combien d'élèves ont été dépistés ?`,
+        sP: (g1, g2, rev) => rev ? `Lors d'un dépistage visuel, <strong>${formatFR(g2)} élèves</strong> nécessitent un suivi sur <strong>${formatFR(g1)} élèves dépistés</strong>.` : `Sur <strong>${formatFR(g1)} élèves</strong> dépistés, <strong>${formatFR(g2)}</strong> nécessitent un suivi visuel.` },
+      { id: 'c10', name: 'Pratique sportive en 1re ST2S', g1: 'Élèves interrogés', g2: 'Élèves licenciés en club', u: 'élèves',
+        sG2: (g1, link, rev) => rev ? `Parmi les lycéens de ST2S interrogés, <strong>${link}</strong> sont licenciés en club sportif. Sur <strong>${formatFR(g1)} élèves</strong>, combien sont licenciés ?` : `On interroge <strong>${formatFR(g1)} élèves</strong> de ST2S sur leur pratique sportive. Parmi eux, <strong>${link}</strong> sont licenciés en club. Combien d'élèves sont licenciés ?`,
+        sG1: (g2, link, rev) => rev ? `Dans une enquête sportive, <strong>${link}</strong> des élèves sont licenciés en club, soit <strong>${formatFR(g2)} élèves</strong>. Combien d'élèves au total ont été interrogés ?` : `Lors d'une enquête, <strong>${formatFR(g2)} élèves</strong> déclarent être licenciés en club, ce qui représente <strong>${link}</strong> des répondants. Combien d'élèves ont répondu ?`,
+        sP: (g1, g2, rev) => rev ? `On compte <strong>${formatFR(g2)} élèves licenciés</strong> en club parmi <strong>${formatFR(g1)} élèves interrogés</strong>.` : `Sur <strong>${formatFR(g1)} élèves</strong> interrogés, <strong>${formatFR(g2)}</strong> sont licenciés en club.` },
+      { id: 'c11', name: 'Tri des déchets en hôpital', g1: 'Masse totale de déchets', g2: 'Déchets recyclés', u: 'kg',
+        sG2: (g1, link, rev) => rev ? `Dans un établissement de santé, <strong>${link}</strong> des déchets sont recyclés. Sur <strong>${formatFR(g1)} kg</strong> de déchets produits cette semaine, quelle masse est recyclée ?` : `Un établissement de santé produit <strong>${formatFR(g1)} kg</strong> de déchets cette semaine. Parmi eux, <strong>${link}</strong> sont recyclés. Quelle masse de déchets est recyclée ?`,
+        sG1: (g2, link, rev) => rev ? `Dans un hôpital, <strong>${link}</strong> des déchets sont recyclés, ce qui représente <strong>${formatFR(g2)} kg</strong>. Quelle est la masse totale de déchets produits ?` : `Cette semaine, un hôpital a recyclé <strong>${formatFR(g2)} kg</strong> de déchets, soit <strong>${link}</strong> de sa production totale. Quelle masse totale de déchets a été produite ?`,
+        sP: (g1, g2, rev) => rev ? `Un hôpital a recyclé <strong>${formatFR(g2)} kg</strong> de déchets sur une masse totale de <strong>${formatFR(g1)} kg</strong>.` : `Sur <strong>${formatFR(g1)} kg</strong> de déchets produits, <strong>${formatFR(g2)} kg</strong> sont recyclés.` },
+      { id: 'c12', name: 'Complémentaire santé (Centre social)', g1: 'Usagers accueillis', g2: 'Usagers couverts', u: 'usagers',
+        sG2: (g1, link, rev) => rev ? `Dans un centre social, <strong>${link}</strong> des usagers bénéficient d'une complémentaire santé. Sur <strong>${formatFR(g1)} usagers</strong> accueillis, combien sont couverts ?` : `Un centre social accueille <strong>${formatFR(g1)} usagers</strong> ce mois-ci. Parmi eux, <strong>${link}</strong> disposent d'une complémentaire santé. Combien d'usagers sont couverts ?`,
+        sG1: (g2, link, rev) => rev ? `Au centre social, <strong>${link}</strong> des usagers ont une complémentaire santé, soit <strong>${formatFR(g2)} usagers</strong>. Combien d'usagers au total ont été accueillis ?` : `Ce mois-ci, <strong>${formatFR(g2)} usagers</strong> disposent d'une complémentaire santé, ce qui représente <strong>${link}</strong> des usagers accueillis. Combien d'usagers au total ont été accueillis ?`,
+        sP: (g1, g2, rev) => rev ? `Au centre social, <strong>${formatFR(g2)} usagers</strong> sont couverts sur <strong>${formatFR(g1)} usagers accueillis</strong>.` : `Sur <strong>${formatFR(g1)} usagers</strong> accueillis, <strong>${formatFR(g2)}</strong> disposent d'une complémentaire santé.` }
+    ];
+
+    // File anti-répétition
+    const recentContextIds = [];
+    function pickFreshContext(pool) {
+      const fresh = pool.filter(c => !recentContextIds.includes(c.id));
+      const chosen = pick(fresh.length ? fresh : pool);
+      recentContextIds.push(chosen.id);
+      if (recentContextIds.length > 6) recentContextIds.shift();
+      return chosen;
+    }
+
+    function generateProblem(themeFilter, targetFilter, noCalc) {
+      const schemaType = themeFilter === 'mix' ? pick(['prop', 'pct']) : themeFilter;
+      const target = targetFilter === 'all' ? pick(['findG2', 'findG1', 'findCoeff']) : targetFilter;
+      const revOrder = Math.random() < 0.5;
+
+      if (schemaType === 'prop') {
+        const ctx = pickFreshContext(PROP_CONTEXTS);
+        const k = pick(noCalc ? ctx.kSimple : ctx.kCalc);
+        const g1 = pick(noCalc ? ctx.g1Simple : ctx.g1Calc);
+        const g2 = roundClean(g1 * k);
+
+        // Pour findG2 et findG1 : soit taux unitaire direct, soit couple de référence
+        const useRefPair = target !== 'findCoeff' && Math.random() < 0.5;
+        let refPair = null;
+        let statement = '';
+
+        if (target === 'findG2') {
+          if (useRefPair) {
+            let r1 = pick(ctx.refG1Pool);
+            if (r1 === g1) r1 = ctx.refG1Pool[0] === g1 ? ctx.refG1Pool[1] || r1 * 2 : ctx.refG1Pool[0];
+            const r2 = roundClean(r1 * k);
+            refPair = { g1: r1, g2: r2 };
+            const intro = revOrder ? ctx.refPhraseRev(r1, r2) : ctx.refPhrase(r1, r2);
+            statement = `Dans une situation proportionnelle, ${intro}. ${ctx.qG2(g1)}`;
+          } else {
+            statement = `Dans une situation proportionnelle, ${ctx.unitPhrase(k)}. ${ctx.qG2(g1)}`;
+          }
+          return {
+            contextId: ctx.id, contextName: ctx.name, schemaType: 'prop', target: 'findG2',
+            statement, g1Label: ctx.g1, g1Unit: ctx.u1, g2Label: ctx.g2, g2Unit: ctx.u2,
+            linkMode: useRefPair ? 'ref_pair' : 'direct_k', refPair, k,
+            knownG1: g1, knownG2: null, answer: g2, answerUnit: ctx.u2,
+            sentence: `La valeur recherchée est ${formatFR(g2)} ${ctx.u2}.`,
+            explanation: `Le lien multiplicatif est × ${formatFR(k)}. Dans le sens de la flèche (G1 → G2), on multiplie : ${formatFR(g1)} × ${formatFR(k)} = ${formatFR(g2)} ${ctx.u2}.`
+          };
+        }
+
+        if (target === 'findG1') {
+          if (useRefPair) {
+            let r1 = pick(ctx.refG1Pool);
+            if (r1 === g1) r1 = ctx.refG1Pool[0] === g1 ? ctx.refG1Pool[1] || r1 * 2 : ctx.refG1Pool[0];
+            const r2 = roundClean(r1 * k);
+            refPair = { g1: r1, g2: r2 };
+            const intro = revOrder ? ctx.refPhraseRev(r1, r2) : ctx.refPhrase(r1, r2);
+            statement = `Dans une situation proportionnelle, ${intro}. ${ctx.qG1(g2)}`;
+          } else {
+            statement = `Dans une situation proportionnelle, ${ctx.unitPhrase(k)}. ${ctx.qG1(g2)}`;
+          }
+          return {
+            contextId: ctx.id, contextName: ctx.name, schemaType: 'prop', target: 'findG1',
+            statement, g1Label: ctx.g1, g1Unit: ctx.u1, g2Label: ctx.g2, g2Unit: ctx.u2,
+            linkMode: useRefPair ? 'ref_pair' : 'direct_k', refPair, k,
+            knownG1: null, knownG2: g2, answer: g1, answerUnit: ctx.u1,
+            sentence: `La valeur recherchée est ${formatFR(g1)} ${ctx.u1}.`,
+            explanation: `Le lien multiplicatif est × ${formatFR(k)}. Pour remonter de G2 vers G1 (sens inverse), on divise : ${formatFR(g2)} ÷ ${formatFR(k)} = ${formatFR(g1)} ${ctx.u1}.`
+          };
+        }
+
+        // findCoeff (prop)
+        return {
+          contextId: ctx.id, contextName: ctx.name, schemaType: 'prop', target: 'findCoeff',
+          statement: ctx.qK(g1, g2, revOrder),
+          g1Label: ctx.g1, g1Unit: ctx.u1, g2Label: ctx.g2, g2Unit: ctx.u2,
+          linkMode: 'unknown_k', k,
+          knownG1: g1, knownG2: g2, answer: k, answerUnit: '',
+          sentence: `Le coefficient de proportionnalité est k = ${formatFR(k)}.`,
+          explanation: `Pour trouver le coefficient inconnu, on calcule le quotient G2 ÷ G1 : ${formatFR(g2)} ÷ ${formatFR(g1)} = ${formatFR(k)}.`
+        };
+      } else {
+        // POURCENTAGES & FRÉQUENCES
+        const ctx = pickFreshContext(PCT_CONTEXTS);
+        const tPool = noCalc ? [10, 20, 25, 30, 40, 50, 60, 75, 80] : [15, 18, 32, 35, 36, 42, 45, 65, 72, 85];
+        const t = pick(tPool);
+        const p = roundClean(t / 100);
+        const g1Candidates = noCalc ? [40, 60, 80, 100, 120, 160, 200, 240, 300] : [80, 120, 150, 180, 200, 250, 300, 350, 400];
+        const validG1 = g1Candidates.filter(n => Number.isInteger(roundClean(n * p)));
+        const g1 = validG1.length ? pick(validG1) : 200;
+        const g2 = roundClean(g1 * p);
+
+        // Varier entre formulation en % et en fréquence décimale p
+        const useFreqText = Math.random() < 0.3;
+        const linkText = useFreqText ? `une fréquence de ${formatFR(p)}` : `${formatFR(t)} %`;
+
+        if (target === 'findG2') {
+          return {
+            contextId: ctx.id, contextName: ctx.name, schemaType: 'pct', target: 'findG2',
+            statement: ctx.sG2(g1, linkText, revOrder),
+            g1Label: ctx.g1, g1Unit: ctx.u, g2Label: ctx.g2, g2Unit: ctx.u,
+            linkMode: useFreqText ? 'freq' : 'pct', t, p,
+            knownG1: g1, knownG2: null, answer: g2, answerUnit: ctx.u,
+            sentence: `La valeur recherchée est ${formatFR(g2)} ${ctx.u}.`,
+            explanation: `${useFreqText ? 'La fréquence' : formatFR(t) + ' %'} correspond au lien × ${formatFR(p)}. Dans le sens de la flèche (G1 → G2), on multiplie : ${formatFR(g1)} × ${formatFR(p)} = ${formatFR(g2)}.`
+          };
+        }
+
+        if (target === 'findG1') {
+          return {
+            contextId: ctx.id, contextName: ctx.name, schemaType: 'pct', target: 'findG1',
+            statement: ctx.sG1(g2, linkText, revOrder),
+            g1Label: ctx.g1, g1Unit: ctx.u, g2Label: ctx.g2, g2Unit: ctx.u,
+            linkMode: useFreqText ? 'freq' : 'pct', t, p,
+            knownG1: null, knownG2: g2, answer: g1, answerUnit: ctx.u,
+            sentence: `L'ensemble de référence (total) est de ${formatFR(g1)} ${ctx.u}.`,
+            explanation: `${useFreqText ? 'La fréquence' : formatFR(t) + ' %'} correspond au lien × ${formatFR(p)}. Pour retrouver le total (G1, sens inverse), on divise : ${formatFR(g2)} ÷ ${formatFR(p)} = ${formatFR(g1)}.`
+          };
+        }
+
+        // findCoeff (pct : trouver fréquence p et pourcentage t%)
+        return {
+          contextId: ctx.id, contextName: ctx.name, schemaType: 'pct', target: 'findCoeff',
+          statement: `${ctx.sP(g1, g2, revOrder)} Quelle est la fréquence <em>p</em> correspondante ? L'exprimer également en pourcentage.`,
+          g1Label: ctx.g1, g1Unit: ctx.u, g2Label: ctx.g2, g2Unit: ctx.u,
+          linkMode: 'unknown_p', t, p,
+          knownG1: g1, knownG2: g2, answer: p, answerPct: t, answerUnit: '',
+          sentence: `La fréquence est p = ${formatFR(p)}, soit ${formatFR(t)} %.`,
+          explanation: `Pour trouver la fréquence, on calcule le quotient G2 ÷ G1 : ${formatFR(g2)} ÷ ${formatFR(g1)} = ${formatFR(p)}, soit ${formatFR(t)} %.`
+        };
+      }
+    }
+
+    /*************************************************************************
+     * 3. RENDU DES SCHÉMAS SVG DYNAMIQUES (OPÉRATEURS STRICTEMENT HORS BULLES)
+     *************************************************************************/
+    function renderSchemaSVG({
+      type,
+      g1Title = 'Grandeur 1',
+      g2Title = 'Grandeur 2',
+      g1Value = '',
+      g2Value = '',
+      topOp = '',
+      bottomOp = '',
+      showReturn = false,
+      highlight = null, // 'forward' | 'return' | 'quotient' | null
+      solvedTarget = null // 'g1' | 'g2' | 'link' | null
+    }) {
+      if (!type) {
+        return `
+          <div style="text-align:center; padding:24px 12px; color:#64748b;">
+            <p style="font-size:0.9rem; font-weight:600;">Choisissez le schéma adapté à l'étape 1 pour le construire ici en temps réel.</p>
+          </div>
+        `;
+      }
+
+      const g1Color = solvedTarget === 'g1' ? '#10915f' : (g1Value === '?' ? '#e67e22' : '#1d4ed8');
+      const g2Color = solvedTarget === 'g2' ? '#10915f' : (g2Value === '?' ? '#e67e22' : '#10915f');
+      const topOpColor = solvedTarget === 'link' ? '#10915f' : (topOp.includes('?') ? '#e67e22' : '#1d4ed8');
+      const topWidth = highlight === 'forward' || highlight === 'quotient' ? 3.8 : 2.5;
+      const botWidth = highlight === 'return' ? 3.8 : 2.3;
+
+      if (type === 'prop') {
+        return `
+          <svg viewBox="0 0 520 250" style="width:100%; max-width:490px; height:auto; display:block;" role="img" aria-label="Schéma deux bulles séparées">
+            <defs>
+              <marker id="arrBlue1" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+                <path d="M0,0 L8,3.5 L0,7 Z" fill="#1d4ed8" />
+              </marker>
+              <marker id="arrOrange1" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+                <path d="M0,0 L8,3.5 L0,7 Z" fill="#e67e22" />
+              </marker>
+            </defs>
+
+            <!-- Opérateur STRICTEMENT AU-DESSUS de la flèche -->
+            ${topOp ? `<text x="260" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="${topOpColor}">${topOp}</text>` : ''}
+            <path d="M 164 76 Q 260 28 356 76" fill="none" stroke="#1d4ed8" stroke-width="${topWidth}" marker-end="url(#arrBlue1)" />
+
+            <!-- Bulle G1 -->
+            <ellipse cx="108" cy="124" rx="96" ry="54" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.6" />
+            <text x="108" y="${g1Value ? 108 : 120}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">${trunc(g1Title, 22)}</text>
+            ${g1Value
+              ? `<text x="108" y="140" text-anchor="middle" font-size="${g1Value === '?' ? 22 : 16}" font-weight="800" fill="${g1Color}">${g1Value}</text>`
+              : `<text x="108" y="140" text-anchor="middle" font-size="11" fill="#64748b">(Grandeur 1)</text>`
+            }
+
+            <!-- Bulle G2 -->
+            <ellipse cx="412" cy="124" rx="96" ry="54" fill="#ecfdf5" stroke="#10915f" stroke-width="2.6" />
+            <text x="412" y="${g2Value ? 108 : 120}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">${trunc(g2Title, 22)}</text>
+            ${g2Value
+              ? `<text x="412" y="140" text-anchor="middle" font-size="${g2Value === '?' ? 22 : 16}" font-weight="800" fill="${g2Color}">${g2Value}</text>`
+              : `<text x="412" y="140" text-anchor="middle" font-size="11" fill="#64748b">(Grandeur 2)</text>`
+            }
+
+            <!-- Flèche retour + opérateur STRICTEMENT EN DESSOUS -->
+            ${showReturn ? `
+              <path d="M 356 172 Q 260 218 164 172" fill="none" stroke="#e67e22" stroke-width="${botWidth}" stroke-dasharray="6,5" marker-end="url(#arrOrange1)" />
+              <text x="260" y="236" text-anchor="middle" font-size="15.5" font-weight="800" fill="#e67e22">${bottomOp}</text>
+            ` : ''}
+          </svg>
+        `;
+      } else {
+        return `
+          <svg viewBox="0 0 520 255" style="width:100%; max-width:490px; height:auto; display:block;" role="img" aria-label="Schéma une bulle dans l'autre">
+            <defs>
+              <marker id="arrBlue2" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+                <path d="M0,0 L8,3.5 L0,7 Z" fill="#1d4ed8" />
+              </marker>
+              <marker id="arrOrange2" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+                <path d="M0,0 L8,3.5 L0,7 Z" fill="#e67e22" />
+              </marker>
+            </defs>
+
+            <!-- Grande bulle G1 (Total) -->
+            <ellipse cx="260" cy="130" rx="246" ry="94" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.6" />
+            <text x="112" y="${g1Value ? 112 : 124}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">${trunc(g1Title, 22)}</text>
+            ${g1Value
+              ? `<text x="112" y="144" text-anchor="middle" font-size="${g1Value === '?' ? 22 : 16}" font-weight="800" fill="${g1Color}">${g1Value}</text>`
+              : `<text x="112" y="144" text-anchor="middle" font-size="11" fill="#64748b">(Total / Référence)</text>`
+            }
+
+            <!-- Petite bulle incluse G2 (Partie) -->
+            <ellipse cx="386" cy="130" rx="98" ry="52" fill="#ecfdf5" stroke="#10915f" stroke-width="2.6" />
+            <text x="386" y="${g2Value ? 114 : 124}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">${trunc(g2Title, 21)}</text>
+            ${g2Value
+              ? `<text x="386" y="144" text-anchor="middle" font-size="${g2Value === '?' ? 22 : 16}" font-weight="800" fill="${g2Color}">${g2Value}</text>`
+              : `<text x="386" y="144" text-anchor="middle" font-size="11" fill="#64748b">(Partie incluse)</text>`
+            }
+
+            <!-- Opérateur STRICTEMENT AU-DESSUS de la flèche -->
+            ${topOp ? `<text x="235" y="64" text-anchor="middle" font-size="15.5" font-weight="800" fill="${topOpColor}">${topOp}</text>` : ''}
+            <path d="M 182 96 Q 235 66 286 96" fill="none" stroke="#1d4ed8" stroke-width="${topWidth}" marker-end="url(#arrBlue2)" />
+
+            <!-- Flèche retour + opérateur STRICTEMENT EN DESSOUS -->
+            ${showReturn ? `
+              <path d="M 286 164 Q 235 194 182 164" fill="none" stroke="#e67e22" stroke-width="${botWidth}" stroke-dasharray="6,5" marker-end="url(#arrOrange2)" />
+              <text x="235" y="210" text-anchor="middle" font-size="15" font-weight="800" fill="#e67e22">${bottomOp}</text>
+            ` : ''}
+          </svg>
+        `;
+      }
+    }
+
+    /*************************************************************************
+     * 4. ÉTAT GLOBAL & PERSISTANCE LOCALSTORAGE (DOUBLE ANALYSE)
+     *************************************************************************/
+    const STORAGE_KEY = 'remediation_1st2s_stats_v2';
+
+    function createDefaultStats() {
+      return {
+        totalDone: 0,
+        perfectDone: 0,
+        streak: 0,
+        byTarget: {
+          findG2: { ok: 0, total: 0, propOk: 0, propTotal: 0, pctOk: 0, pctTotal: 0 },
+          findG1: { ok: 0, total: 0, propOk: 0, propTotal: 0, pctOk: 0, pctTotal: 0 },
+          findCoeff: { ok: 0, total: 0, propOk: 0, propTotal: 0, pctOk: 0, pctTotal: 0 }
+        },
+        byStep: {
+          step1: { ok: 0, total: 0 },
+          step2: { ok: 0, total: 0 },
+          step3: { ok: 0, total: 0 },
+          step4: { ok: 0, total: 0 }
+        },
+        bySchema: {
+          prop: { ok: 0, total: 0 },
+          pct: { ok: 0, total: 0 }
+        },
+        history: [] // 10 derniers exercices
+      };
+    }
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultStats();
+        const parsed = JSON.parse(raw);
+        if (!parsed.byTarget || !parsed.byStep) return createDefaultStats();
+        return parsed;
+      } catch {
+        return createDefaultStats();
+      }
+    }
+
+    function saveStats() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(app.stats));
+      } catch { /* ignore */ }
+    }
+
+    const app = {
+      theme: 'mix',
+      target: 'all',
+      noCalc: true,
+      problem: null,
+      step: 1,
+      chosenSchema: null,
+      chosenG1: '',
+      chosenG2: '',
+      step1Valid: false,
+      svgTopOp: '',
+      svgBottomOp: '',
+      svgShowReturn: false,
+      placedG1: '',
+      placedG2: '',
+      selectedToken: null,
+      selectedOpId: null,
+      opChoices: [],
+      errorsInStep: { 1: 0, 2: 0, 3: 0, 4: 0 },
+      bilanTab: 'target', // 'target' | 'steps'
+      confirmReset: false,
+      stats: loadStats()
+    };
+
+    /*************************************************************************
+     * 5. MISE À JOUR DE L'INTERFACE
+     *************************************************************************/
+    function updateHeaderAndMiniStats() {
+      const s = app.stats;
+      document.getElementById('bilanBadge').textContent = s.totalDone;
+      document.getElementById('miniScore').textContent = `Score 1er essai : ${s.perfectDone} / ${s.totalDone}`;
+      document.getElementById('miniStreak').textContent = `Série : ★ ${s.streak}`;
+    }
+
+    function renderStepper() {
+      const steps = [
+        { n: 1, label: 'Schéma & Grandeurs' },
+        { n: 2, label: 'Lien multiplicatif' },
+        { n: 3, label: 'Valeurs numériques' },
+        { n: 4, label: 'Calcul & Résultat' }
+      ];
+      document.getElementById('stepperContainer').innerHTML = steps.map(st => {
+        const cls = app.step > st.n ? 'done' : (app.step === st.n ? 'active' : '');
+        return `
+          <div class="step-pill ${cls}">
+            <span class="step-num">${app.step > st.n ? '✓' : st.n}</span>
+            <span>${st.label}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateLiveSVG() {
+      const p = app.problem;
+      const box = document.getElementById('liveSvgContainer');
+      const badge = document.getElementById('schemaStatusBadge');
+
+      if (!app.step1Valid) {
+        box.innerHTML = renderSchemaSVG({ type: app.chosenSchema });
+        badge.textContent = app.chosenSchema
+          ? (app.chosenSchema === 'prop' ? 'Aperçu : 2 bulles' : 'Aperçu : bulle incluse')
+          : 'En attente';
+        badge.className = 'schema-card-pill pill-blue';
+        return;
+      }
+
+      badge.textContent = p.schemaType === 'prop' ? '2 bulles séparées' : '1 bulle dans l\'autre';
+      badge.className = 'schema-card-pill pill-emerald';
+
+      let highlight = null;
+      if (app.step === 4) {
+        highlight = p.target === 'findG2' ? 'forward' : (p.target === 'findG1' ? 'return' : 'quotient');
+      }
+
+      let solvedTarget = null;
+      if (app.step === 5) {
+        solvedTarget = p.target === 'findG1' ? 'g1' : (p.target === 'findG2' ? 'g2' : 'link');
+      }
+
+      box.innerHTML = renderSchemaSVG({
+        type: p.schemaType,
+        g1Title: p.g1Label,
+        g2Title: p.g2Label,
+        g1Value: app.placedG1,
+        g2Value: app.placedG2,
+        topOp: app.svgTopOp,
+        bottomOp: app.svgBottomOp,
+        showReturn: app.svgShowReturn,
+        highlight,
+        solvedTarget
+      });
+    }
+
+    function renderCurrentStep() {
+      renderStepper();
+      updateLiveSVG();
+      const card = document.getElementById('stepCard');
+      if (app.step === 1) renderStep1(card);
+      else if (app.step === 2) renderStep2(card);
+      else if (app.step === 3) renderStep3(card);
+      else if (app.step === 4) renderStep4(card);
+      else renderStepDone(card);
+    }
+
+    function showFeedback(id, type, html) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = `feedback-box show ${type === 'error' ? 'feedback-error' : 'feedback-success'}`;
+      el.innerHTML = html;
+    }
+
+    /*************************************************************************
+     * 6. LES 4 ÉTAPES INTERACTIVES
+     *************************************************************************/
+    // --- ÉTAPE 1 ---
+    function renderStep1(card) {
+      const p = app.problem;
+      if (!p._shuffledLabels) p._shuffledLabels = shuffle([p.g1Label, p.g2Label]);
+
+      card.innerHTML = `
+        <div class="step-kicker">Étape 1 sur 4</div>
+        <h3 class="step-title">Choisir le schéma et repérer les grandeurs 1 et 2</h3>
+
+        <p class="sub-question">1. Quel schéma correspond à cette situation ?</p>
+        <div class="schema-choice-grid">
+          <button type="button" id="pickProp" class="schema-card-btn ${app.chosenSchema === 'prop' ? 'selected-prop' : ''}">
+            <div class="schema-card-head">
+              <span class="schema-card-name">Deux bulles séparées</span>
+              <span class="schema-card-pill pill-blue">Proportionnalité</span>
+            </div>
+            <svg viewBox="0 0 220 68" style="width:100%; height:52px;">
+              <ellipse cx="48" cy="38" rx="40" ry="20" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+              <ellipse cx="172" cy="38" rx="40" ry="20" fill="#ecfdf5" stroke="#10915f" stroke-width="2"/>
+              <path d="M 76 20 Q 110 4 144 20" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+              <text x="110" y="12" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8">× k</text>
+            </svg>
+          </button>
+
+          <button type="button" id="pickPct" class="schema-card-btn ${app.chosenSchema === 'pct' ? 'selected-pct' : ''}">
+            <div class="schema-card-head">
+              <span class="schema-card-name">Une bulle dans l'autre</span>
+              <span class="schema-card-pill pill-emerald">Pourcentage / Fréq.</span>
+            </div>
+            <svg viewBox="0 0 220 68" style="width:100%; height:52px;">
+              <ellipse cx="110" cy="38" rx="98" ry="26" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+              <ellipse cx="158" cy="38" rx="40" ry="16" fill="#ecfdf5" stroke="#10915f" stroke-width="2"/>
+              <path d="M 78 26 Q 100 14 120 26" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+              <text x="99" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8">× p</text>
+            </svg>
+          </button>
+        </div>
+
+        <p class="sub-question">2. Attribuer chaque grandeur à sa bulle :</p>
+        <div class="assign-grid">
+          <div class="assign-box g1-box">
+            <label for="selG1" class="assign-label">Grandeur 1 (bulle bleue${app.chosenSchema === 'pct' ? ' — Total' : ''})</label>
+            <select id="selG1" class="assign-select">
+              <option value="">-- Choisir --</option>
+              ${p._shuffledLabels.map(l => `<option value="${l}" ${app.chosenG1 === l ? 'selected' : ''}>${l}</option>`).join('')}
+            </select>
+          </div>
+          <div class="assign-box g2-box">
+            <label for="selG2" class="assign-label">Grandeur 2 (bulle verte${app.chosenSchema === 'pct' ? ' — Partie incluse' : ''})</label>
+            <select id="selG2" class="assign-select">
+              <option value="">-- Choisir --</option>
+              ${p._shuffledLabels.map(l => `<option value="${l}" ${app.chosenG2 === l ? 'selected' : ''}>${l}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div id="fb1" class="feedback-box"></div>
+        <button id="btnVal1" type="button" class="btn btn-primary">Valider l'étape 1</button>
+      `;
+
+      document.getElementById('pickProp').onclick = () => { app.chosenSchema = 'prop'; renderStep1(card); updateLiveSVG(); };
+      document.getElementById('pickPct').onclick = () => { app.chosenSchema = 'pct'; renderStep1(card); updateLiveSVG(); };
+      document.getElementById('selG1').onchange = (e) => { app.chosenG1 = e.target.value; };
+      document.getElementById('selG2').onchange = (e) => { app.chosenG2 = e.target.value; };
+
+      document.getElementById('btnVal1').onclick = () => {
+        if (!app.chosenSchema) return showFeedback('fb1', 'error', 'Veuillez d\'abord sélectionner un des deux schémas.');
+        if (!app.chosenG1 || !app.chosenG2) return showFeedback('fb1', 'error', 'Veuillez sélectionner la Grandeur 1 et la Grandeur 2.');
+        if (app.chosenG1 === app.chosenG2) return showFeedback('fb1', 'error', 'Les deux grandeurs doivent être différentes.');
+
+        if (app.chosenSchema !== p.schemaType) {
+          app.errorsInStep[1]++;
+          const msg = p.schemaType === 'pct'
+            ? 'Attention : ici, une grandeur est une <strong>partie incluse</strong> dans un total (pourcentage ou fréquence). Il faut utiliser le schéma « Une bulle dans l\'autre ».'
+            : 'Attention : ici, les deux grandeurs sont distinctes (ex. durée et volume, masse et énergie). Aucune n\'est incluse dans l\'autre : utilisez « Deux bulles séparées ».';
+          return showFeedback('fb1', 'error', msg);
+        }
+
+        if (app.chosenG1 !== p.g1Label || app.chosenG2 !== p.g2Label) {
+          app.errorsInStep[1]++;
+          const msg = p.schemaType === 'pct'
+            ? 'Grandeurs inversées ! Dans une inclusion, la <strong>Grandeur 1</strong> (grande bulle bleue) est toujours l\'<strong>ensemble de référence (le total)</strong>, et la Grandeur 2 la partie incluse.'
+            : `Grandeurs inversées ! Placez « ${p.g1Label} » en Grandeur 1 pour correspondre au sens du coefficient de l'énoncé.`;
+          return showFeedback('fb1', 'error', msg);
+        }
+
+        app.step1Valid = true;
+        app.step = 2;
+        renderCurrentStep();
+      };
+    }
+
+    // --- ÉTAPE 2 ---
+    function renderStep2(card) {
+      const p = app.problem;
+      let helper = '';
+      if (p.linkMode === 'pct') {
+        helper = `L'énoncé donne un pourcentage. Quel est le multiplicateur à inscrire au-dessus de la flèche ? (Exemple : <strong>0,35</strong> ou <strong>35/100</strong>.)`;
+      } else if (p.linkMode === 'freq') {
+        helper = `L'énoncé donne directement la fréquence décimale. Indiquez ce multiplicateur au-dessus de la flèche.`;
+      } else if (p.linkMode === 'ref_pair') {
+        helper = `L'énoncé donne un couple de référence : <strong>${formatFR(p.refPair.g1)} ${p.g1Unit} → ${formatFR(p.refPair.g2)} ${p.g2Unit}</strong>. Déduisez-en le coefficient multiplicatif <strong>k = G2 ÷ G1</strong>.`;
+      } else if (p.linkMode === 'direct_k') {
+        helper = `Repérez dans l'énoncé le coefficient multiplicatif permettant de passer de la Grandeur 1 à la Grandeur 2.`;
+      } else {
+        helper = `Lisez bien la question : le lien multiplicatif est-il connu, ou est-ce précisément ce que l'on doit déterminer ?`;
+      }
+
+      card.innerHTML = `
+        <div class="step-kicker">Étape 2 sur 4</div>
+        <h3 class="step-title">Indiquer le lien multiplicatif au-dessus de la flèche</h3>
+        <p style="font-size:0.88rem; color:var(--slate-600); margin-bottom:14px;">${helper}</p>
+
+        <div class="input-row">
+          <label for="inpLink" style="font-weight:800; color:var(--blue-dark); white-space:nowrap;">Opérateur : ×</label>
+          <input id="inpLink" type="text" inputmode="decimal" class="text-input" placeholder="Ex : 15 ou 0,35 ou 35/100" />
+        </div>
+
+        <div class="unknown-box">
+          <label class="unknown-check-label">
+            <input id="chkUnk" type="checkbox" />
+            <span>Lien inconnu (« × ? ») à déterminer</span>
+          </label>
+          <div id="unkTypeRow" class="unknown-type-row" style="display:none;">
+            <label><input type="radio" name="unkKind" value="k" /> Coefficient k (proportionnalité)</label>
+            <label><input type="radio" name="unkKind" value="p" /> Proportion / fréquence p (entre 0 et 1)</label>
+          </div>
+        </div>
+
+        <div id="fb2" class="feedback-box"></div>
+        <button id="btnVal2" type="button" class="btn btn-primary">Valider l'étape 2</button>
+      `;
+
+      const inp = document.getElementById('inpLink');
+      const chk = document.getElementById('chkUnk');
+      const unkRow = document.getElementById('unkTypeRow');
+
+      chk.onchange = () => {
+        inp.disabled = chk.checked;
+        unkRow.style.display = chk.checked ? 'flex' : 'none';
+        if (chk.checked) inp.value = '';
+      };
+
+      const validate = () => {
+        const expectUnknown = p.target === 'findCoeff';
+
+        if (chk.checked) {
+          if (!expectUnknown) {
+            app.errorsInStep[2]++;
+            return showFeedback('fb2', 'error', 'Non, le lien multiplicatif est donné ou calculable dès maintenant à partir de l\'énoncé. Décochez cette case.');
+          }
+          const kind = document.querySelector('input[name="unkKind"]:checked');
+          if (!kind) {
+            return showFeedback('fb2', 'error', 'Précisez s\'il s\'agit d\'un coefficient k ou d\'une proportion p comprise entre 0 et 1.');
+          }
+          const expectedKind = p.schemaType === 'pct' ? 'p' : 'k';
+          if (kind.value !== expectedKind) {
+            app.errorsInStep[2]++;
+            return showFeedback('fb2', 'error', p.schemaType === 'pct'
+              ? 'Dans un schéma d\'inclusion (une bulle dans l\'autre), le lien multiplicatif est une proportion p comprise entre 0 et 1.'
+              : 'Dans un schéma de proportionnalité générale (deux bulles séparées), on parle de coefficient k (pas nécessairement entre 0 et 1).');
+          }
+          app.svgTopOp = '× ?';
+          app.svgShowReturn = false;
+          app.svgBottomOp = '';
+          app.step = 3;
+          renderCurrentStep();
+          return;
+        }
+
+        if (expectUnknown) {
+          app.errorsInStep[2]++;
+          return showFeedback('fb2', 'error', 'Relisez la question : c\'est le lien multiplicatif qui est demandé ! Cochez « Lien inconnu (× ?) à déterminer ».');
+        }
+
+        const val = parseUserNumber(inp.value);
+        if (Number.isNaN(val) || val <= 0) {
+          return showFeedback('fb2', 'error', 'Saisissez un nombre positif valide (virgule, point ou fraction).');
+        }
+
+        // Détection explicite de l'erreur classique × t au lieu de × t/100
+        if (p.linkMode === 'pct' && isClose(val, p.t, 1e-3)) {
+          app.errorsInStep[2]++;
+          return showFeedback('fb2', 'error', `Attention ! <strong>${formatFR(p.t)} % = ${formatFR(p.t)}/100 = ${formatFR(p.p)}</strong>. On multiplie par <strong>${formatFR(p.p)}</strong>, et non par ${formatFR(p.t)} !`);
+        }
+
+        const expected = p.schemaType === 'pct' ? p.p : p.k;
+        if (!isClose(val, expected, 1e-3)) {
+          app.errorsInStep[2]++;
+          if (p.linkMode === 'ref_pair') {
+            return showFeedback('fb2', 'error', `Vérifiez le calcul du coefficient : k = ${formatFR(p.refPair.g2)} ÷ ${formatFR(p.refPair.g1)}.`);
+          }
+          return showFeedback('fb2', 'error', 'Ce n\'est pas la bonne valeur. Relisez attentivement les données de l\'énoncé.');
+        }
+
+        app.svgTopOp = `× ${formatFR(expected)}`;
+        app.svgShowReturn = true;
+        app.svgBottomOp = `÷ ${formatFR(expected)}`;
+        app.step = 3;
+        renderCurrentStep();
+      };
+
+      document.getElementById('btnVal2').onclick = validate;
+      inp.onkeydown = (e) => { if (e.key === 'Enter') validate(); };
+    }
+
+    // --- ÉTAPE 3 ---
+    function renderStep3(card) {
+      const p = app.problem;
+      if (!p._tokens) {
+        const list = [];
+        if (p.knownG1 !== null) list.push(`${formatFR(p.knownG1)} ${p.g1Unit}`);
+        if (p.knownG2 !== null) list.push(`${formatFR(p.knownG2)} ${p.g2Unit}`);
+        if (p.target === 'findG1' || p.target === 'findG2') list.push('?');
+        // Distracteur pédagogique : le pourcentage ne va PAS dans une bulle d'effectif
+        if (p.linkMode === 'pct') list.push(`${formatFR(p.t)} %`);
+        p._tokens = shuffle(list);
+      }
+
+      const available = p._tokens.filter(t => t !== app.placedG1 && t !== app.placedG2);
+
+      card.innerHTML = `
+        <div class="step-kicker">Étape 3 sur 4</div>
+        <h3 class="step-title">Placer les valeurs numériques sur le schéma</h3>
+        <p style="font-size:0.86rem; color:var(--slate-600); margin-bottom:12px;">
+          Cliquez sur un jeton puis sur la bulle correspondante (cliquez sur une bulle remplie pour la vider).
+        </p>
+
+        <div class="tokens-tray">
+          ${available.map(t => `
+            <button type="button" data-tok="${t}" class="token-btn ${t === '?' ? 'token-q' : ''} ${app.selectedToken === t ? 'token-selected' : ''}">
+              ${t}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="assign-grid">
+          <button type="button" id="slotG1" class="slot-btn slot-g1 ${app.placedG1 ? 'filled' : ''} ${app.selectedToken && !app.placedG1 ? 'ready' : ''}">
+            <div class="slot-title">Grandeur 1 : ${p.g1Label}</div>
+            <div class="${app.placedG1 ? 'slot-val' : 'slot-placeholder'}">${app.placedG1 || 'Cliquer pour placer'}</div>
+          </button>
+
+          <button type="button" id="slotG2" class="slot-btn slot-g2 ${app.placedG2 ? 'filled' : ''} ${app.selectedToken && !app.placedG2 ? 'ready' : ''}">
+            <div class="slot-title">Grandeur 2 : ${p.g2Label}</div>
+            <div class="${app.placedG2 ? 'slot-val' : 'slot-placeholder'}">${app.placedG2 || 'Cliquer pour placer'}</div>
+          </button>
+        </div>
+
+        <div id="fb3" class="feedback-box"></div>
+        <button id="btnVal3" type="button" class="btn btn-primary">Valider l'étape 3</button>
+      `;
+
+      card.querySelectorAll('.token-btn').forEach(b => {
+        b.onclick = () => {
+          const val = b.getAttribute('data-tok');
+          app.selectedToken = app.selectedToken === val ? null : val;
+          renderStep3(card);
+        };
+      });
+
+      document.getElementById('slotG1').onclick = () => {
+        if (app.selectedToken) { app.placedG1 = app.selectedToken; app.selectedToken = null; }
+        else if (app.placedG1) { app.placedG1 = ''; }
+        updateLiveSVG();
+        renderStep3(card);
+      };
+
+      document.getElementById('slotG2').onclick = () => {
+        if (app.selectedToken) { app.placedG2 = app.selectedToken; app.selectedToken = null; }
+        else if (app.placedG2) { app.placedG2 = ''; }
+        updateLiveSVG();
+        renderStep3(card);
+      };
+
+      document.getElementById('btnVal3').onclick = () => {
+        if (!app.placedG1 || !app.placedG2) {
+          return showFeedback('fb3', 'error', 'Placez une valeur dans chacune des deux bulles avant de valider.');
+        }
+        if (app.placedG1.includes('%') || app.placedG2.includes('%')) {
+          app.errorsInStep[3]++;
+          return showFeedback('fb3', 'error', 'Attention ! Un pourcentage est un <strong>lien multiplicatif</strong> (déjà placé sur la flèche), il ne va jamais dans une bulle d\'effectif !');
+        }
+        const expG1 = p.knownG1 !== null ? `${formatFR(p.knownG1)} ${p.g1Unit}` : '?';
+        const expG2 = p.knownG2 !== null ? `${formatFR(p.knownG2)} ${p.g2Unit}` : '?';
+        if (app.placedG1 !== expG1 || app.placedG2 !== expG2) {
+          app.errorsInStep[3]++;
+          return showFeedback('fb3', 'error', 'Les valeurs sont inversées ! Vérifiez bien quelle valeur correspond à la Grandeur 1 et laquelle correspond à la Grandeur 2.');
+        }
+
+        buildStep4Choices();
+        app.step = 4;
+        renderCurrentStep();
+      };
+    }
+
+    // Construction des 4 propositions de calcul réalistes pour l'étape 4
+    function buildStep4Choices() {
+      const p = app.problem;
+      const factor = p.schemaType === 'pct' ? p.p : p.k;
+      const choices = [];
+
+      if (p.target === 'findG2') {
+        choices.push({ id: 'correct', label: `${formatFR(p.knownG1)} × ${formatFR(factor)}` });
+        choices.push({ id: 'div_instead', label: `${formatFR(p.knownG1)} ÷ ${formatFR(factor)}` });
+        if (p.linkMode === 'pct') {
+          choices.push({ id: 'forgot_100', label: `${formatFR(p.knownG1)} × ${formatFR(p.t)}` });
+        } else {
+          choices.push({ id: 'inv_div', label: `${formatFR(factor)} ÷ ${formatFR(p.knownG1)}` });
+        }
+      } else if (p.target === 'findG1') {
+        choices.push({ id: 'correct', label: `${formatFR(p.knownG2)} ÷ ${formatFR(factor)}` });
+        choices.push({ id: 'mul_instead', label: `${formatFR(p.knownG2)} × ${formatFR(factor)}` });
+        if (p.linkMode === 'pct') {
+          choices.push({ id: 'forgot_100', label: `${formatFR(p.knownG2)} ÷ ${formatFR(p.t)}` });
+        } else {
+          choices.push({ id: 'inv_div', label: `${formatFR(factor)} ÷ ${formatFR(p.knownG2)}` });
+        }
+      } else {
+        // findCoeff
+        choices.push({ id: 'correct', label: `${formatFR(p.knownG2)} ÷ ${formatFR(p.knownG1)}` });
+        choices.push({ id: 'inv_quot', label: `${formatFR(p.knownG1)} ÷ ${formatFR(p.knownG2)}` });
+        choices.push({ id: 'mul_instead', label: `${formatFR(p.knownG1)} × ${formatFR(p.knownG2)}` });
+      }
+
+      app.opChoices = shuffle(choices);
+      app.selectedOpId = null;
+    }
+
+    // --- ÉTAPE 4 ---
+    function renderStep4(card) {
+      const p = app.problem;
+      const isDualPct = p.schemaType === 'pct' && p.target === 'findCoeff';
+
+      card.innerHTML = `
+        <div class="step-kicker">Étape 4 sur 4</div>
+        <h3 class="step-title">Choisir le bon calcul et donner la réponse</h3>
+
+        <p class="sub-question">1. Quel calcul permet d'obtenir la valeur demandée ?</p>
+        <div class="op-list">
+          ${app.opChoices.map(c => `
+            <button type="button" data-opid="${c.id}" class="op-choice-btn ${app.selectedOpId === c.id ? 'selected' : ''}">
+              ${c.label}
+            </button>
+          `).join('')}
+        </div>
+
+        <p class="sub-question">2. Résultat numérique :</p>
+        ${isDualPct ? `
+          <div class="assign-grid">
+            <div class="input-row" style="margin-bottom:0;">
+              <label for="ansMain" style="font-size:0.82rem; font-weight:800; color:var(--slate-700);">p =</label>
+              <input id="ansMain" type="text" inputmode="decimal" class="text-input" placeholder="Ex : 0,35" />
+            </div>
+            <div class="input-row" style="margin-bottom:0;">
+              <input id="ansPct" type="text" inputmode="decimal" class="text-input" placeholder="Ex : 35" />
+              <span style="font-weight:800; color:var(--slate-700);">%</span>
+            </div>
+          </div>
+          <div style="height:12px;"></div>
+        ` : `
+          <div class="input-row">
+            <input id="ansMain" type="text" inputmode="decimal" class="text-input" placeholder="Saisir le résultat..." />
+            <span style="font-weight:800; color:var(--slate-600);">${p.answerUnit}</span>
+          </div>
+        `}
+
+        <div id="fb4" class="feedback-box"></div>
+        <button id="btnVal4" type="button" class="btn btn-emerald">Valider la réponse finale</button>
+      `;
+
+      card.querySelectorAll('.op-choice-btn').forEach(b => {
+        b.onclick = () => {
+          app.selectedOpId = b.getAttribute('data-opid');
+          renderStep4(card);
+        };
+      });
+
+      const validate = () => {
+        if (!app.selectedOpId) {
+          return showFeedback('fb4', 'error', 'Veuillez d\'abord sélectionner le calcul à effectuer.');
+        }
+        if (app.selectedOpId !== 'correct') {
+          app.errorsInStep[4]++;
+          let hint = 'Observez bien le sens des flèches sur le schéma à droite.';
+          if (app.selectedOpId === 'mul_instead' && p.target === 'findG1') {
+            hint = 'Attention : pour retrouver la Grandeur 1 (le total), on remonte en <strong>sens inverse</strong> (flèche orange) : il faut <strong>diviser</strong> !';
+          } else if (app.selectedOpId === 'div_instead' && p.target === 'findG2') {
+            hint = 'Attention : on suit le sens de la flèche bleue (G1 → G2) : il faut <strong>multiplier</strong> !';
+          } else if (app.selectedOpId === 'inv_quot') {
+            hint = 'Attention : vous avez inversé le quotient ! Le lien multiplicatif se calcule toujours par <strong>Grandeur 2 ÷ Grandeur 1</strong>.';
+          } else if (app.selectedOpId === 'forgot_100') {
+            hint = 'N\'oubliez pas qu\'un pourcentage t % correspond au facteur t / 100 !';
+          }
+          return showFeedback('fb4', 'error', hint);
+        }
+
+        const val1 = parseUserNumber(document.getElementById('ansMain').value);
+        if (Number.isNaN(val1)) {
+          return showFeedback('fb4', 'error', 'Veuillez saisir un nombre valide.');
+        }
+
+        if (isDualPct) {
+          const valPct = parseUserNumber(document.getElementById('ansPct').value);
+          if (Number.isNaN(valPct)) {
+            return showFeedback('fb4', 'error', 'Veuillez saisir à la fois la fréquence décimale p et le pourcentage.');
+          }
+          if (!isClose(val1, p.answer, 1e-3)) {
+            app.errorsInStep[4]++;
+            return showFeedback('fb4', 'error', `Vérifiez le quotient p = ${formatFR(p.knownG2)} ÷ ${formatFR(p.knownG1)}.`);
+          }
+          if (!isClose(valPct, p.answerPct, 1e-2)) {
+            app.errorsInStep[4]++;
+            return showFeedback('fb4', 'error', `La fréquence p = ${formatFR(p.answer)} est juste ! Multipliez-la par 100 pour l'exprimer en pourcentage.`);
+          }
+        } else {
+          if (!isClose(val1, p.answer, 1e-3)) {
+            app.errorsInStep[4]++;
+            return showFeedback('fb4', 'error', 'Le calcul choisi est bon, mais vérifiez votre résultat numérique !');
+          }
+        }
+
+        // Enregistrement des statistiques (Double Analyse)
+        recordExerciseStats();
+
+        // Mise à jour finale du schéma
+        if (p.target === 'findG1') app.placedG1 = `${formatFR(p.answer)} ${p.g1Unit}`;
+        if (p.target === 'findG2') app.placedG2 = `${formatFR(p.answer)} ${p.g2Unit}`;
+        if (p.target === 'findCoeff') {
+          app.svgTopOp = p.schemaType === 'pct'
+            ? `× ${formatFR(p.answer)} (${formatFR(p.answerPct)} %)`
+            : `× ${formatFR(p.answer)}`;
+        }
+
+        app.step = 5;
+        renderCurrentStep();
+      };
+
+      document.getElementById('btnVal4').onclick = validate;
+    }
+
+    function recordExerciseStats() {
+      const p = app.problem;
+      const s = app.stats;
+      const totalErrors = app.errorsInStep[1] + app.errorsInStep[2] + app.errorsInStep[3] + app.errorsInStep[4];
+      const step4Clean = app.errorsInStep[4] === 0;
+
+      s.totalDone++;
+      if (totalErrors === 0) {
+        s.perfectDone++;
+        s.streak++;
+      } else {
+        s.streak = 0;
+      }
+
+      // Par étape
+      for (let i = 1; i <= 4; i++) {
+        s.byStep['step' + i].total++;
+        if (app.errorsInStep[i] === 0) s.byStep['step' + i].ok++;
+      }
+
+      // Par schéma
+      s.bySchema[p.schemaType].total++;
+      if (totalErrors === 0) s.bySchema[p.schemaType].ok++;
+
+      // Analyse 1 : Par grandeur recherchée (réussi si résolu sans erreur à l'étape finale)
+      const bt = s.byTarget[p.target];
+      bt.total++;
+      if (step4Clean) bt.ok++;
+      if (p.schemaType === 'prop') {
+        bt.propTotal++;
+        if (step4Clean) bt.propOk++;
+      } else {
+        bt.pctTotal++;
+        if (step4Clean) bt.pctOk++;
+      }
+
+      // Historique (10 derniers)
+      s.history.unshift({
+        context: p.contextName,
+        schema: p.schemaType === 'prop' ? '2 bulles' : 'Bulle incluse',
+        target: p.target === 'findG2' ? 'Grandeur 2' : (p.target === 'findG1' ? 'Grandeur 1' : 'Coeff / %'),
+        errors: totalErrors
+      });
+      if (s.history.length > 10) s.history.pop();
+
+      saveStats();
+      updateHeaderAndMiniStats();
+    }
+
+    function renderStepDone(card) {
+      const p = app.problem;
+      card.innerHTML = `
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+          <div style="width:40px; height:40px; border-radius:50%; background:var(--emerald-light); color:var(--emerald); display:flex; align-items:center; justify-content:center; font-size:1.3rem; font-weight:800;">✓</div>
+          <div>
+            <h3 style="font-size:1.1rem; font-weight:800; color:var(--emerald-dark);">Bravo, exercice résolu !</h3>
+            <p style="font-size:0.84rem; color:var(--slate-600);">Le schéma complété est affiché à droite.</p>
+          </div>
+        </div>
+
+        <div style="background:var(--emerald-light); border:1px solid var(--emerald-border); border-radius:12px; padding:14px; margin-bottom:16px; font-size:0.9rem;">
+          <p style="color:var(--slate-700); margin-bottom:6px;"><strong>Démarche :</strong> ${p.explanation}</p>
+          <p style="color:var(--emerald-dark); font-weight:800; font-size:0.98rem;">${p.sentence}</p>
+        </div>
+
+        <button id="btnNextEx" type="button" class="btn btn-primary">Exercice suivant →</button>
+      `;
+      document.getElementById('btnNextEx').onclick = startNewProblem;
+    }
+
+    /*************************************************************************
+     * 7. MODALE BILAN — DOUBLE ANALYSE DES RÉSULTATS
+     *************************************************************************/
+    function getBarColorClass(pct, total) {
+      if (total === 0) return 'fill-slate';
+      if (pct >= 75) return 'fill-green';
+      if (pct >= 50) return 'fill-orange';
+      return 'fill-red';
+    }
+
+    function renderBilanModal() {
+      const s = app.stats;
+      const globalPct = s.totalDone > 0 ? Math.round((s.perfectDone / s.totalDone) * 100) : 0;
+
+      const targetsMeta = [
+        {
+          key: 'findG2',
+          title: 'Trouver la Grandeur 2 (sens direct : ×)',
+          diagLow: 'Point de vigilance : vérifie que tu multiplies bien par le lien (et pour un pourcentage t %, pense à multiplier par t/100).',
+          diagMid: 'En bonne voie ! Continue à bien vérifier le sens de la flèche bleue.',
+          diagHigh: 'Compétence maîtrisée : tu appliques correctement le lien multiplicatif direct.'
+        },
+        {
+          key: 'findG1',
+          title: 'Trouver la Grandeur 1 (sens inverse : ÷ / retrouver le total)',
+          diagLow: 'Point de vigilance : tu multiplies parfois au lieu de diviser pour retrouver le total (Grandeur 1). Suis la flèche retour orange !',
+          diagMid: 'Progrès encourageants sur le sens inverse. Pense systématiquement à la division.',
+          diagHigh: 'Excellente maîtrise du sens inverse et de la recherche d\'un ensemble de référence.'
+        },
+        {
+          key: 'findCoeff',
+          title: 'Trouver le coefficient / pourcentage / fréquence (quotient G2 ÷ G1)',
+          diagLow: 'Point de vigilance : attention à ne pas inverser le quotient ! C\'est toujours Grandeur 2 ÷ Grandeur 1.',
+          diagMid: 'Bonne compréhension globale. Pense bien à convertir p en pourcentage (× 100) si demandé.',
+          diagHigh: 'Très bien : tu détermines avec précision un coefficient k ou une fréquence p.'
+        }
+      ];
+
+      let tabContent = '';
+      if (app.bilanTab === 'target') {
+        tabContent = targetsMeta.map(m => {
+          const d = s.byTarget[m.key];
+          const pct = d.total > 0 ? Math.round((d.ok / d.total) * 100) : 0;
+          const diag = d.total === 0
+            ? 'Aucun exercice effectué sur cet objectif pour le moment.'
+            : (pct >= 75 ? m.diagHigh : (pct >= 50 ? m.diagMid : m.diagLow));
+          return `
+            <div class="skill-card">
+              <div class="skill-head">
+                <span class="skill-name">${m.title}</span>
+                <span class="skill-pct" style="color:${d.total === 0 ? 'var(--slate-400)' : (pct >= 75 ? 'var(--emerald)' : (pct >= 50 ? 'var(--orange)' : 'var(--red)'))}">
+                  ${d.total > 0 ? pct + ' %' : '—'}
+                </span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill ${getBarColorClass(pct, d.total)}" style="width:${pct}%"></div>
+              </div>
+              <div class="skill-sub">
+                <span>Réussis au calcul du 1er coup : <strong>${d.ok} / ${d.total}</strong></span>
+                <span>Prop. : <strong>${d.propOk}/${d.propTotal}</strong> &nbsp;|&nbsp; Pourc./Fréq. : <strong>${d.pctOk}/${d.pctTotal}</strong></span>
+              </div>
+              <div class="skill-diag">${diag}</div>
+              <div>
+                <button type="button" class="btn btn-outline train-target-btn" data-target="${m.key}" style="padding:6px 12px; font-size:0.78rem;">
+                  S'entraîner sur cet objectif →
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        const stepRows = [
+          { label: 'Étape 1 : Choix du schéma & repérage G1 / G2', d: s.byStep.step1 },
+          { label: 'Étape 2 : Identification du lien multiplicatif', d: s.byStep.step2 },
+          { label: 'Étape 3 : Placement des valeurs sur le schéma', d: s.byStep.step3 },
+          { label: 'Étape 4 : Choix du calcul & résultat final', d: s.byStep.step4 }
+        ];
+        const propPct = s.bySchema.prop.total > 0 ? Math.round((s.bySchema.prop.ok / s.bySchema.prop.total) * 100) : 0;
+        const pctPct = s.bySchema.pct.total > 0 ? Math.round((s.bySchema.pct.ok / s.bySchema.pct.total) * 100) : 0;
+
+        tabContent = `
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${stepRows.map(r => {
+              const pVal = r.d.total > 0 ? Math.round((r.d.ok / r.d.total) * 100) : 0;
+              return `
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700; margin-bottom:4px;">
+                    <span>${r.label}</span>
+                    <span>${r.d.ok} / ${r.d.total} (${pVal} %)</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill ${getBarColorClass(pVal, r.d.total)}" style="width:${pVal}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="assign-grid" style="margin-top:6px; margin-bottom:0;">
+            <div class="kpi-card">
+              <div class="kpi-label">Proportionnalité (2 bulles)</div>
+              <div class="kpi-value" style="font-size:1.2rem; color:var(--blue);">${s.bySchema.prop.total ? propPct + ' %' : '—'}</div>
+              <div style="font-size:0.74rem; color:var(--slate-500);">${s.bySchema.prop.ok} / ${s.bySchema.prop.total} sans erreur</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Pourcentages &amp; Fréquences</div>
+              <div class="kpi-value" style="font-size:1.2rem; color:var(--emerald);">${s.bySchema.pct.total ? pctPct + ' %' : '—'}</div>
+              <div style="font-size:0.74rem; color:var(--slate-500);">${s.bySchema.pct.ok} / ${s.bySchema.pct.total} sans erreur</div>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="font-size:0.84rem; font-weight:800; color:var(--slate-700); margin-bottom:6px;">Derniers exercices effectués</h4>
+            ${s.history.length === 0
+              ? '<p style="font-size:0.82rem; color:var(--slate-500);">Aucun exercice terminé pour le moment.</p>'
+              : `<table class="history-table">
+                  <thead><tr><th>Contexte</th><th>Schéma</th><th>Inconnue</th><th>Erreurs</th></tr></thead>
+                  <tbody>
+                    ${s.history.map(h => `
+                      <tr>
+                        <td><strong>${h.context}</strong></td>
+                        <td>${h.schema}</td>
+                        <td>${h.target}</td>
+                        <td style="font-weight:800; color:${h.errors === 0 ? 'var(--emerald)' : 'var(--orange)'};">${h.errors === 0 ? '0 (✓)' : h.errors}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>`
+            }
+          </div>
+        `;
+      }
+
+      document.getElementById('bilanBody').innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Exercices terminés</div>
+            <div class="kpi-value">${s.totalDone}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Réussite 1er essai</div>
+            <div class="kpi-value" style="color:var(--emerald);">${s.totalDone ? globalPct + ' %' : '—'}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Série en cours</div>
+            <div class="kpi-value" style="color:var(--orange);">★ ${s.streak}</div>
+          </div>
+        </div>
+
+        <div class="tabs-bar">
+          <button type="button" id="tabTarget" class="tab-btn ${app.bilanTab === 'target' ? 'active' : ''}">
+            1. Par grandeur recherchée (G1 / G2 / Coeff)
+          </button>
+          <button type="button" id="tabSteps" class="tab-btn ${app.bilanTab === 'steps' ? 'active' : ''}">
+            2. Par étape de la démarche
+          </button>
+        </div>
+
+        ${tabContent}
+
+        <div style="display:flex; justify-content:flex-end; align-items:center; gap:10px; padding-top:8px; border-top:1px solid var(--slate-200);">
+          ${app.confirmReset
+            ? `<span style="font-size:0.8rem; font-weight:700; color:var(--red);">Effacer toutes les statistiques ?</span>
+               <button type="button" id="btnCancelReset" class="btn btn-outline" style="padding:6px 12px; font-size:0.78rem;">Annuler</button>
+               <button type="button" id="btnConfirmReset" class="btn btn-orange" style="padding:6px 12px; font-size:0.78rem; background:var(--red);">Oui, réinitialiser</button>`
+            : `<button type="button" id="btnAskReset" class="btn btn-danger-outline" style="padding:6px 12px; font-size:0.78rem;">Réinitialiser les statistiques</button>`
+          }
+        </div>
+      `;
+
+      document.getElementById('tabTarget').onclick = () => { app.bilanTab = 'target'; renderBilanModal(); };
+      document.getElementById('tabSteps').onclick = () => { app.bilanTab = 'steps'; renderBilanModal(); };
+
+      document.querySelectorAll('.train-target-btn').forEach(btn => {
+        btn.onclick = () => {
+          const tgt = btn.getAttribute('data-target');
+          app.target = tgt;
+          document.getElementById('targetSelect').value = tgt;
+          document.getElementById('bilanModal').classList.remove('open');
+          startNewProblem();
+        };
+      });
+
+      const askReset = document.getElementById('btnAskReset');
+      if (askReset) askReset.onclick = () => { app.confirmReset = true; renderBilanModal(); };
+      const cancelReset = document.getElementById('btnCancelReset');
+      if (cancelReset) cancelReset.onclick = () => { app.confirmReset = false; renderBilanModal(); };
+      const confirmReset = document.getElementById('btnConfirmReset');
+      if (confirmReset) confirmReset.onclick = () => {
+        app.stats = createDefaultStats();
+        app.confirmReset = false;
+        saveStats();
+        updateHeaderAndMiniStats();
+        renderBilanModal();
+      };
+    }
+
+    /*************************************************************************
+     * 8. CYCLE DE VIE & INITIALISATION
+     *************************************************************************/
+    function startNewProblem() {
+      app.problem = generateProblem(app.theme, app.target, app.noCalc);
+      app.step = 1;
+      app.chosenSchema = null;
+      app.chosenG1 = '';
+      app.chosenG2 = '';
+      app.step1Valid = false;
+      app.svgTopOp = '';
+      app.svgBottomOp = '';
+      app.svgShowReturn = false;
+      app.placedG1 = '';
+      app.placedG2 = '';
+      app.selectedToken = null;
+      app.selectedOpId = null;
+      app.errorsInStep = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+      document.getElementById('contextBadge').textContent = app.problem.contextName;
+      document.getElementById('metaInfo').textContent = app.noCalc ? 'Sans calculatrice' : 'Calculatrice autorisée';
+      document.getElementById('problemStatement').innerHTML = app.problem.statement;
+
+      renderCurrentStep();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Schémas de la modale Mémo
+      document.getElementById('memoSvgProp').innerHTML = renderSchemaSVG({
+        type: 'prop', g1Title: 'Grandeur 1', g2Title: 'Grandeur 2',
+        topOp: '× k', showReturn: true, bottomOp: '÷ k'
+      });
+      document.getElementById('memoSvgPct').innerHTML = renderSchemaSVG({
+        type: 'pct', g1Title: 'Grandeur 1 (Total)', g2Title: 'Grandeur 2 (Partie)',
+        topOp: '× p (ou × t/100)', showReturn: true, bottomOp: '÷ p (ou ÷ t/100)'
+      });
+
+      // Filtres
+      document.getElementById('themeSelect').onchange = (e) => { app.theme = e.target.value; startNewProblem(); };
+      document.getElementById('targetSelect').onchange = (e) => { app.target = e.target.value; startNewProblem(); };
+
+      const btnCalc = document.getElementById('btnToggleCalc');
+      btnCalc.onclick = () => {
+        app.noCalc = !app.noCalc;
+        btnCalc.classList.toggle('calc-allowed', !app.noCalc);
+        document.getElementById('calcLabel').textContent = app.noCalc
+          ? 'Sans calculatrice (nombres simples)'
+          : 'Calculatrice autorisée';
+        startNewProblem();
+      };
+
+      document.getElementById('btnNewProblem').onclick = startNewProblem;
+
+      // Modale Mémo
+      const memoModal = document.getElementById('memoModal');
+      document.getElementById('btnMemo').onclick = () => memoModal.classList.add('open');
+      document.getElementById('closeMemo').onclick = () => memoModal.classList.remove('open');
+      memoModal.onclick = (e) => { if (e.target === memoModal) memoModal.classList.remove('open'); };
+
+      // Modale Bilan
+      const bilanModal = document.getElementById('bilanModal');
+      document.getElementById('btnBilan').onclick = () => {
+        app.confirmReset = false;
+        renderBilanModal();
+        bilanModal.classList.add('open');
+      };
+      document.getElementById('closeBilan').onclick = () => bilanModal.classList.remove('open');
+      bilanModal.onclick = (e) => { if (e.target === bilanModal) bilanModal.classList.remove('open'); };
+
+      updateHeaderAndMiniStats();
+      startNewProblem();
+    });
+  </script>
+</body>
+</html>
